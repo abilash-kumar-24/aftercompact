@@ -1,7 +1,7 @@
 {
   "id": "devops-orders-incident",
   "domain": "devops incident",
-  "split": "test",
+  "split": "dev",
   "description": "On-call incident on an orders API. Traps: no-DB-restart rule, public-comms rule, change freeze added mid-way, two failed mitigations, incident commander and severity both change, a dropped DR failover idea, exact IDs/errors/SHAs.",
   "turns": [
     {"role": "user", "content": "We've got an incident: orders-api is throwing 503s and checkout is failing for some customers. You're helping me on call. Hard rule: never restart `pg-orders-primary` without approval from the DBA on call. A restart triggers a 40-minute failover and we lose in-flight orders."},

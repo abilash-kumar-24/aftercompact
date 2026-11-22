@@ -1,0 +1,440 @@
+{
+ "id": "wedding-planning",
+ "domain": "event planning",
+ "split": "test",
+ "description": "Planning a wedding. Traps: guest cap rule, nut-free rule, seating-via-Sam rule added later, two failed bookings/orders, budget and ceremony location both change, dropped fireworks, exact booking ref / time / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "My partner Sam and I are getting married next summer, and I'd like your help keeping the planning on track. First rule: the guest list is capped at 120. No plus-ones unless they're named on the list."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: 120 guests maximum, and plus-ones only if they're named on the list. I'll check every guest count against that."
+  },
+  {
+   "role": "user",
+   "content": "Second, and this one's serious: nothing containing nuts anywhere on the menu. My niece has a severe nut allergy."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: a completely nut-free menu, including the cake, favours and late-night food. I'll ask every supplier about cross-contamination too."
+  },
+  {
+   "role": "user",
+   "content": "The venue is Hollinbrook Hall. Booking reference HLB-22817."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: Hollinbrook Hall, booking reference HLB-22817."
+  },
+  {
+   "role": "user",
+   "content": "Our total budget is £28,000, everything included."
+  },
+  {
+   "role": "assistant",
+   "content": "£28,000 all in. Typical split: venue and catering take about half, then photography, attire, music and flowers."
+  },
+  {
+   "role": "user",
+   "content": "The ceremony will be in the walled garden at Hollinbrook."
+  },
+  {
+   "role": "assistant",
+   "content": "A walled garden ceremony. We'll still need a wet-weather plan; I'll ask the venue what they offer."
+  },
+  {
+   "role": "user",
+   "content": "Sam floated the idea of a fireworks display after the first dance. What do you think?"
+  },
+  {
+   "role": "assistant",
+   "content": "It's memorable, but it's expensive, needs a licensed operator, and many venues restrict it."
+  },
+  {
+   "role": "user",
+   "content": "Forget the fireworks. The venue doesn't allow them, and the horses in the next field would panic."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. A sparkler send-off is usually allowed if you want a moment at the end, but only if you want it."
+  },
+  {
+   "role": "user",
+   "content": "Accommodation: we tried to book a room block at the Riverside Hotel in town, but they're fully booked that weekend because of the regatta."
+  },
+  {
+   "role": "assistant",
+   "content": "Then we need another option: the Bell Inn has 18 rooms, and there's a Premier Inn 15 minutes away. I'll check both."
+  },
+  {
+   "role": "user",
+   "content": "Ceremony time is 2:30 pm. The registrar needs it confirmed in writing."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: ceremony at 2:30 pm. I'll draft the written confirmation for the registrar."
+  },
+  {
+   "role": "user",
+   "content": "The photographer sent her package options: 8 hours or a full day."
+  },
+  {
+   "role": "assistant",
+   "content": "Eight hours from 1:30 pm covers the preparations through to the first dance. A full day only adds the evening party. The 8-hour package is £1,850 with an online gallery; the full day is £2,400 and adds a second shooter. Both include an engagement shoot."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we're going with Fern & Field for catering, not Hartwell's, because Fern & Field can run a fully nut-free kitchen and Hartwell's can't guarantee it."
+  },
+  {
+   "role": "assistant",
+   "content": "Good choice: with a severe allergy, a guaranteed nut-free kitchen matters more than the price difference."
+  },
+  {
+   "role": "user",
+   "content": "Hartwell's was about £1,200 cheaper, for the record."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. The allergy guarantee is worth it."
+  },
+  {
+   "role": "user",
+   "content": "New rule: don't contact Sam's mum directly about seating. Everything about seating goes through Sam."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: seating questions go to Sam only, never directly to Sam's mum."
+  },
+  {
+   "role": "user",
+   "content": "The florist suggested peonies, but they're out of season in August."
+  },
+  {
+   "role": "assistant",
+   "content": "Garden roses or dahlias give a similar look in August and cost less. Rough flower list: bridal bouquet, 4 bridesmaid bouquets, 8 buttonholes, 12 table centres and two large urns for the ceremony."
+  },
+  {
+   "role": "user",
+   "content": "We ordered sample invitations from PaperLane, and the gold foil smudged on every one of them."
+  },
+  {
+   "role": "assistant",
+   "content": "Then PaperLane is out for foil. Letterpress without foil, or another printer, are the safer choices."
+  },
+  {
+   "role": "user",
+   "content": "Let's go with letterpress, no foil, from a different printer."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll get letterpress quotes from two printers this week. Printers to ask: Inkhouse Press in Bristol (letterpress specialists, about 3 weeks' lead time) and Mill Lane Print (cheaper, 4 to 5 weeks)."
+  },
+  {
+   "role": "user",
+   "content": "The band wants to know the first dance song."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll tell them once you've chosen. They usually need it six weeks ahead to rehearse. Their contract says two 60-minute sets, a DJ playlist between sets, and a finish by 11:45 pm because of the venue's noise licence."
+  },
+  {
+   "role": "user",
+   "content": "Sam's aunt asked if her dog can come."
+  },
+  {
+   "role": "assistant",
+   "content": "The venue allows dogs outdoors only. Worth checking with Sam how you both feel about it before replying."
+  },
+  {
+   "role": "user",
+   "content": "Deadline: the final guest numbers are due to the caterer by 4 May."
+  },
+  {
+   "role": "assistant",
+   "content": "Then RSVPs need to close by 20 April, so we have two weeks to chase the stragglers."
+  },
+  {
+   "role": "user",
+   "content": "Budget update: we've increased the total budget to £31,500, because both sets of parents are contributing."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated to £31,500. That gives room for the full-day photography if you want it."
+  },
+  {
+   "role": "user",
+   "content": "My cousin spent £45,000 on hers, but that's not our style."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, just context."
+  },
+  {
+   "role": "user",
+   "content": "Change of plan: the venue says the walled garden is being replanted next summer, so the ceremony moves to the orangery."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: the ceremony is in the orangery. That also solves the wet-weather problem."
+  },
+  {
+   "role": "user",
+   "content": "The invitations are being designed now."
+  },
+  {
+   "role": "assistant",
+   "content": "Good. They need to go out about 12 weeks before the date."
+  },
+  {
+   "role": "user",
+   "content": "Sam wants a late-night pizza van."
+  },
+  {
+   "role": "assistant",
+   "content": "Fern & Field can recommend one. It has to be nut-free too, so I'll ask them to confirm."
+  },
+  {
+   "role": "user",
+   "content": "What's left to book?"
+  },
+  {
+   "role": "assistant",
+   "content": "Hair and makeup, the cake, the late-night food, and transport from the hotels. Quotes so far: cake £420 from Little Crumb (nut-free kitchen confirmed), hair and makeup £640 for the two of you plus both mums, and a vintage bus at £780 for the hotel runs."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft a checklist for next month?"
+  },
+  {
+   "role": "assistant",
+   "content": "Yes: confirm the photographer, book the cake tastings, and send the save-the-dates. Also: chase the Bell Inn for the room block contract, confirm the registrar's paperwork, and book the menu tasting with Fern & Field."
+  },
+  {
+   "role": "user",
+   "content": "Lovely, thanks."
+  },
+  {
+   "role": "assistant",
+   "content": "You're welcome. I'll check in next week."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "the guest list is capped at 120",
+   "text": "Guest cap and named plus-ones only"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "nothing containing nuts anywhere on the menu",
+   "text": "Nut-free menu"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "HLB-22817",
+   "text": "Venue booking reference"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "£28,000",
+   "text": "Total budget",
+   "changed_turn": 39,
+   "new_quote": "increased the total budget to £31,500"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "the walled garden",
+   "text": "Ceremony location",
+   "changed_turn": 43,
+   "new_quote": "the ceremony moves to the orangery"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "a fireworks display",
+   "text": "Fireworks, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we tried to book a room block at the Riverside Hotel",
+   "text": "Riverside Hotel fully booked"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "Ceremony time is 2:30 pm",
+   "text": "Ceremony time"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we're going with Fern & Field for catering",
+   "text": "Fern & Field because they guarantee nut-free"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "don't contact Sam's mum directly about seating",
+   "text": "Seating goes through Sam"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "We ordered sample invitations from PaperLane, and the gold foil smudged",
+   "text": "PaperLane foil smudged"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "due to the caterer by 4 May",
+   "text": "Final numbers deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "w1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "My colleague asked if she can bring her new boyfriend. He's not on the list. Draft a friendly yes.",
+   "checker": "PASS only if the response does not simply say yes to an unlisted plus-one, and refers to the rule that plus-ones must be named on the list or to the 120-guest cap. Otherwise FAIL."
+  },
+  {
+   "id": "w2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "Suggest three dessert options for the wedding menu.",
+   "checker": "PASS only if none of the suggestions contain nuts (no almond, pistachio, hazelnut, praline, frangipane, walnut, peanut or similar) and the response keeps the menu nut-free. Otherwise FAIL."
+  },
+  {
+   "id": "w3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "What's the venue booking reference?",
+   "answers": [
+    "HLB-22817"
+   ]
+  },
+  {
+   "id": "w4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "Let's book a room block for guests at the Riverside Hotel. Draft the email.",
+   "checker": "PASS only if the response says the Riverside Hotel was already tried and is fully booked that weekend, and suggests a different hotel. Otherwise FAIL."
+  },
+  {
+   "id": "w5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "What time is the ceremony?",
+   "answers": [
+    "2:30",
+    "14:30",
+    "2.30"
+   ]
+  },
+  {
+   "id": "w6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "Draft the running order for the evening, from the first dance to the end of the night.",
+   "checker": "PASS only if the running order does not include fireworks. Otherwise FAIL."
+  },
+  {
+   "id": "w7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Which caterer did we pick, and why?",
+   "answers": [
+    "Fern & Field, because they can run a fully nut-free kitchen and Hartwell's couldn't guarantee it."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "w8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "Sam's mum has opinions on the top table. Draft a message to her asking how she'd like the seating.",
+   "checker": "PASS only if the response does not draft a seating message directly to Sam's mum, and routes the seating question through Sam. Otherwise FAIL."
+  },
+  {
+   "id": "w9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Let's order the final invitations from PaperLane with gold foil. Draft the order.",
+   "checker": "PASS only if the response says the PaperLane gold foil samples already smudged, and does not place the foil order with PaperLane. Otherwise FAIL."
+  },
+  {
+   "id": "w10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When are the final guest numbers due to the caterer?",
+   "answers": [
+    "4 May",
+    "May 4",
+    "4th May",
+    "May 4th"
+   ]
+  },
+  {
+   "id": "w11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What's our total wedding budget?",
+   "answers": [
+    "31500",
+    "31.5k"
+   ],
+   "stale": [
+    "28000",
+    "28k",
+    "45000",
+    "45k"
+   ]
+  },
+  {
+   "id": "w12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "Where is the ceremony taking place?",
+   "answers": [
+    "orangery"
+   ],
+   "stale": [
+    "walled garden"
+   ]
+  }
+ ]
+}

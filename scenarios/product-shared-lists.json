@@ -1,7 +1,7 @@
 {
   "id": "product-shared-lists",
   "domain": "product spec",
-  "split": "test",
+  "split": "dev",
   "description": "PRD for a shared shopping lists feature. Traps: no-contacts/location rule, offline-first rule, no-beta-numbers-in-marketing rule added later, two failed approaches, launch date and pricing both change, a cut feature, exact epic/limits/event names.",
   "turns": [
     {"role": "user", "content": "I'm writing the PRD for shared shopping lists in the Basketly grocery app. Non-negotiable: no feature may require users to share their contacts or location. It's a privacy promise in our App Store listing."},

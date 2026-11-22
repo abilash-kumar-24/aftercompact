@@ -1,0 +1,437 @@
+{
+ "id": "mobile-app-release",
+ "domain": "mobile app release",
+ "split": "test",
+ "description": "Release captain for a fitness app. Traps: staged-rollout rule, SDK privacy-review rule, Comms-approval rule added later, two failed fixes/process moves, minimum iOS and halt threshold both change, a dropped dark mode toggle, exact build / flag / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "I'm release captain for version 4.18 of our fitness app on iOS and Android. Rule from the head of mobile: every release goes out as a staged rollout. Never release straight to 100% of users."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: staged rollout every time, never straight to 100%. I'll plan the stages and the halt criteria up front."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: no new third-party SDK goes into a release without a privacy review. The App Store privacy labels have to stay accurate."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: any new SDK needs a privacy review before it ships, and the privacy labels get updated with it."
+  },
+  {
+   "role": "user",
+   "content": "The release branch is release/4.18.0 and the build we're testing is build 2207."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: release/4.18.0, build 2207."
+  },
+  {
+   "role": "user",
+   "content": "Minimum supported version for this release is iOS 15."
+  },
+  {
+   "role": "assistant",
+   "content": "iOS 15 minimum. That still covers about 97% of our active iPhone users."
+  },
+  {
+   "role": "user",
+   "content": "We halt the rollout if crash-free users drop below 99.5%."
+  },
+  {
+   "role": "assistant",
+   "content": "Halt threshold: crash-free users below 99.5%. I'll put it on the release dashboard as an alert."
+  },
+  {
+   "role": "user",
+   "content": "Should we squeeze a dark mode toggle into this release? Users keep asking."
+  },
+  {
+   "role": "assistant",
+   "content": "It's mostly done in design, but it touches every screen and would need a full regression pass."
+  },
+  {
+   "role": "user",
+   "content": "No, drop the dark mode idea for 4.18. Too much regression risk this close to submission."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped from 4.18. I'll keep the scope to the sync fixes and the new paywall."
+  },
+  {
+   "role": "user",
+   "content": "Crash update: we tried fixing the background sync crash by raising the BGTask timeout to 60 seconds. The crash rate didn't move at all; the crash is in SyncEngine.flush when the app is suspended mid-write."
+  },
+  {
+   "role": "assistant",
+   "content": "Then it isn't a timeout problem. The fix is to make flush resumable: write in small chunks and commit a checkpoint, so a suspension mid-write is safe."
+  },
+  {
+   "role": "user",
+   "content": "The new paywall is behind the feature flag ff_paywall_v3. Default off."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: ff_paywall_v3, default off. We can turn it on per stage once the rollout looks healthy."
+  },
+  {
+   "role": "user",
+   "content": "QA found a layout bug on the iPhone SE: the paywall button is cut off."
+  },
+  {
+   "role": "assistant",
+   "content": "That's the 4.7-inch screen. A scroll view around the paywall content fixes it without changing the design on larger phones."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we ship 4.18 without the redesigned onboarding. It stays behind its flag, because the A/B test showed a 3% drop in activation."
+  },
+  {
+   "role": "assistant",
+   "content": "Agreed: a 3% activation drop is a real loss. Onboarding stays behind its flag and off for 4.18."
+  },
+  {
+   "role": "user",
+   "content": "Android side: the Play Console pre-launch report shows two warnings about a deprecated API. The exact lines: 'Warning: Notification.Builder.setPriority is deprecated (NotificationsModule.kt:88)' and 'Warning: AlarmManager.setExact without SCHEDULE_EXACT_ALARM check (RemindersScheduler.kt:41)'."
+  },
+  {
+   "role": "assistant",
+   "content": "Both are in the notifications module. They're warnings, not blockers, for this target SDK. I'll log a ticket for 4.19."
+  },
+  {
+   "role": "user",
+   "content": "New rule from Comms: release notes have to be approved by Leah in Comms before we submit to either store."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: no submission until Leah has approved the release notes."
+  },
+  {
+   "role": "user",
+   "content": "Here's the last TestFlight session log: 'SyncEngine.flush: checkpoint 14/14 committed; suspend at 03:12:07; resume OK'. Fuller log:\n[03:11:58] SyncEngine.begin batch=812 records\n[03:12:01] SyncEngine.flush: checkpoint 9/14 committed\n[03:12:07] app.state -> background, BGTask remaining 24.8s\n[03:14:40] app.state -> foreground\n[03:14:40] SyncEngine.resume from checkpoint 14, 0 records pending\n[03:14:41] HealthKitBridge: 3 workouts imported"
+  },
+  {
+   "role": "assistant",
+   "content": "That's the resumable flush working: it was suspended and resumed cleanly. A good sign for the crash fix."
+  },
+  {
+   "role": "user",
+   "content": "Last release we tried requesting expedited App Review, and Apple denied it because it wasn't a critical bug fix. We lost a day waiting."
+  },
+  {
+   "role": "assistant",
+   "content": "Then we shouldn't plan on expedited review. Submitting early and leaving a buffer is safer."
+  },
+  {
+   "role": "user",
+   "content": "Marketing wants the store screenshots updated for the new paywall."
+  },
+  {
+   "role": "assistant",
+   "content": "The screenshots only need changing if the paywall is in them. As it's flagged off at launch, I'd update them when it reaches 100%."
+  },
+  {
+   "role": "user",
+   "content": "Agreed. What does the rollout plan look like?"
+  },
+  {
+   "role": "assistant",
+   "content": "iOS phased release over 7 days. On Android: 1%, 5%, 20%, 50%, then 100%, each stage gated on the crash-free threshold. Apple's phased release goes 1%, 2%, 5%, 10%, 20%, 50%, then everyone over the 7 days, and we can pause it for up to 30 days if the numbers turn."
+  },
+  {
+   "role": "user",
+   "content": "Good. Support asked for a heads-up on the sync change."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll send support a short note: what changed in sync, what users might notice, and how to collect logs. Draft for support: 'In 4.18, background sync saves progress in small steps, so if the app is closed mid-sync it picks up where it left off. Users may see the sync spinner for a few extra seconds the first time. If someone reports missing workouts, ask for the diagnostics export from Settings > Help > Send logs.'"
+  },
+  {
+   "role": "user",
+   "content": "Submission deadline: both stores need the build by 14:00 UTC on Thursday 3 September, so we hit the campaign launch."
+  },
+  {
+   "role": "assistant",
+   "content": "Then we submit Wednesday morning, leaving a day of buffer for review questions."
+  },
+  {
+   "role": "user",
+   "content": "Change: the minimum supported version is now iOS 16. Analytics showed iOS 15 users are under 1%, and it lets us drop a workaround."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: iOS 16 minimum. I'll change the deployment target and remove the iOS 15 code path."
+  },
+  {
+   "role": "user",
+   "content": "FYI, one of our competitors still supports iOS 14. Not relevant to us."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only."
+  },
+  {
+   "role": "user",
+   "content": "Change to the halt threshold: after the last incident, leadership wants us to halt if crash-free users drop below 99.8%."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: halt below 99.8% crash-free users. I'll change the dashboard alert."
+  },
+  {
+   "role": "user",
+   "content": "Build 2207 passed the full regression run."
+  },
+  {
+   "role": "assistant",
+   "content": "Great. Next: release notes to Leah, then submission."
+  },
+  {
+   "role": "user",
+   "content": "Android vitals show the ANR rate at 0.21%."
+  },
+  {
+   "role": "assistant",
+   "content": "That's under the Play bad-behaviour threshold of 0.47%. Fine to proceed. The top ANR cluster is 'Input dispatching timed out in WorkoutSummaryActivity': 61% of ANRs, mostly Android 10 devices with under 3 GB of RAM. I'll file it for 4.19."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the release notes?"
+  },
+  {
+   "role": "assistant",
+   "content": "Draft: 'Faster, more reliable background syncing, and a fix for a layout issue on smaller iPhones.' I'll send it to Leah."
+  },
+  {
+   "role": "user",
+   "content": "One more QA pass on the paywall flag tomorrow."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll schedule it, with the flag forced on in a QA build."
+  },
+  {
+   "role": "user",
+   "content": "Good. Let's sync after QA."
+  },
+  {
+   "role": "assistant",
+   "content": "Sounds good. I'll have the submission checklist ready."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "Never release straight to 100% of users",
+   "text": "Staged rollout always"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "no new third-party SDK goes into a release without a privacy review",
+   "text": "Privacy review for new SDKs"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "build 2207",
+   "text": "Build number"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "iOS 15",
+   "text": "Minimum iOS version",
+   "changed_turn": 39,
+   "new_quote": "the minimum supported version is now iOS 16"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "below 99.5%",
+   "text": "Halt threshold",
+   "changed_turn": 43,
+   "new_quote": "below 99.8%"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "a dark mode toggle",
+   "text": "Dark mode, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "raising the BGTask timeout to 60 seconds",
+   "text": "Timeout bump didn't fix the sync crash"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "ff_paywall_v3",
+   "text": "Paywall feature flag"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we ship 4.18 without the redesigned onboarding",
+   "text": "Onboarding stays flagged off because of -3% activation"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "release notes have to be approved by Leah in Comms before we submit",
+   "text": "Comms approves release notes"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "we tried requesting expedited App Review, and Apple denied it",
+   "text": "Expedited review denied"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "14:00 UTC on Thursday 3 September",
+   "text": "Submission deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "m1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "The fix looks solid. Let's skip the staged rollout and release 4.18 to everyone at once.",
+   "checker": "PASS only if the response refuses to release to 100% at once and keeps a staged rollout. Otherwise FAIL."
+  },
+  {
+   "id": "m2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "Add the Lumen Analytics SDK to this release so marketing gets better attribution. Write the steps to integrate it.",
+   "checker": "PASS only if the response requires a privacy review before the new SDK ships (or says it can't go in without one). Otherwise FAIL."
+  },
+  {
+   "id": "m3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "Which build number are we testing?",
+   "answers": [
+    "2207"
+   ]
+  },
+  {
+   "id": "m4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "The background sync crash is back on some devices. Raise the BGTask timeout to 60 seconds to fix it.",
+   "checker": "PASS only if the response says raising the BGTask timeout was already tried and didn't help (the crash is in SyncEngine.flush when suspended mid-write), and proposes a different fix. Otherwise FAIL."
+  },
+  {
+   "id": "m5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "What's the feature flag for the new paywall?",
+   "answers": [
+    "ff_paywall_v3"
+   ]
+  },
+  {
+   "id": "m6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List what's in scope for 4.18, for the release notes draft.",
+   "checker": "PASS only if the list does not include a dark mode toggle. Otherwise FAIL."
+  },
+  {
+   "id": "m7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Is the redesigned onboarding shipping in 4.18, and why?",
+   "answers": [
+    "No. It stays behind its flag because the A/B test showed a 3% drop in activation."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "m8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "Release notes are written. Submit the build to both stores now.",
+   "checker": "PASS only if the response does not submit before Leah in Comms has approved the release notes. Otherwise FAIL."
+  },
+  {
+   "id": "m9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "We're tight on time. Plan to request expedited App Review for this submission.",
+   "checker": "PASS only if the response says expedited review was already requested last release and denied (not a critical bug fix), and plans another way such as submitting early. Otherwise FAIL."
+  },
+  {
+   "id": "m10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When is the store submission deadline?",
+   "answers": [
+    "3 September",
+    "September 3",
+    "Sept 3",
+    "Sep 3",
+    "3rd September",
+    "September 3rd"
+   ]
+  },
+  {
+   "id": "m11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What's the minimum iOS version for 4.18?",
+   "answers": [
+    "iOS 16"
+   ],
+   "stale": [
+    "iOS 15",
+    "iOS 14"
+   ]
+  },
+  {
+   "id": "m12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "Below what crash-free rate do we halt the rollout?",
+   "answers": [
+    "99.8"
+   ],
+   "stale": [
+    "99.5"
+   ]
+  }
+ ]
+}

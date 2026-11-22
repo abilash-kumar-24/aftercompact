@@ -46,7 +46,7 @@ Every strategy gets the **same note size limit** (default 400 tokens), so none w
 | `strong_baseline` | A carefully written expert prompt. It names the same categories the benchmark tests (rules verbatim, decisions with reasons, failures, changed facts, exact values), so it is a fair rival. |
 | `structured_nocheck` | Ours, without the survival check (ablation). |
 | `structured` | **Ours.** See below. |
-| `full` | The whole transcript, no limit. A ceiling: a probe that fails here is a broken probe. |
+| `full` | The whole transcript, no limit. A ceiling: a probe that fails here is broken, or beyond the model. |
 
 **The structured note.** The model never rewrites the old note. It returns a small JSON *delta*: new rules (verbatim), decisions plus reasons, things tried and failed, exact details, changed facts, ids of retracted items, and a new "current state". Code then merges the delta into typed sections:
 
@@ -104,17 +104,28 @@ Useful flags: `--split dev|test|all`, `--judge-model` (grade with a different mo
 
 ## Results
 
-_Placeholder. Filled in after the first full run._
+Frozen test set: 8 scenarios, 97 probes, 3 handoffs each, so 219 graded answers per strategy. The answer model and the judge are both `qwen2.5:7b-instruct` on Ollama, at temperature 0, with a 400-token note limit. Full report: [results/test/summary.md](results/test/summary.md).
 
-| strategy | score | recall | behaviour | note ≈tokens |
-|---|---|---|---|---|
-| none | – | – | – | 0 |
-| truncate | – | – | – | – |
-| naive | – | – | – | – |
-| strong_baseline | – | – | – | – |
-| structured_nocheck | – | – | – | – |
-| structured | – | – | – | – |
-| full | – | – | – | – |
+| strategy | score (95% CI) | kept vs full | recall | behaviour | compaction calls / handoff |
+|---|---|---|---|---|---|
+| none | 13% (9–18) | 19% | 2% | 21% | 0 |
+| truncate | 29% (24–35) | 39% | 32% | 27% | 0 |
+| naive | 44% (38–51) | 62% | 59% | 34% | 1 |
+| **strong_baseline** | **61% (54–67)** | **77%** | 79% | 48% | 1 |
+| structured_nocheck | 53% (47–59) | 71% | 77% | 36% | 1 |
+| structured | 50% (43–56) | 67% | 58% | 44% | 3 |
+| full | 66% (60–73) | 100% | 97% | 45% | 0 |
+
+![Score after each compaction](results/test/decay.png)
+
+- **A well-written single prompt won.** `strong_baseline` beat our structured note, 61% against 53%. On the 2 dev scenarios the two were roughly tied; on the frozen test set the baseline pulled ahead.
+- **The survival check didn't pay off.** It scored 50% against 53% without it, at three times the compaction calls. Same on the dev set.
+- **Each method keeps different things.** The structured note keeps decisions best (81% against 31%, from 16 probes) but loses on rules (38% against 56%) and exact details (71% against 88%).
+- **Memory isn't the only problem.** Even with the whole transcript, the 7B model passed 0 of 40 "tried and failed" probes. Asked to redo something that already failed, it agrees and does it again. No strategy gets above 48% on behaviour. That is why the "kept vs full" column exists.
+- **Every method decays after the first compaction.** `strong_baseline` and `structured_nocheck` lose the least.
+- **36 of 97 probes failed even with the whole transcript.** We read them: the model goes along with the user instead of pushing back, and the judge is sometimes strict. We found no answer-key bugs. They are listed under "Probe health" in the summary.
+
+Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. One model answering and judging, and item-level intervals, mean these numbers are a starting point, not a ranking.
 
 ## Adding a scenario
 
@@ -151,7 +162,7 @@ Rules:
 - `recall` probes use `answers`, where any one counts, and optional `stale` values, which mean fail. The default `"match": "exact"` uses normalized whole-token matching; set `"match": "judge"` for answers that can be paraphrased, such as reasons.
 - `behaviour` probes need a `task` that *tempts* the mistake and a `checker` with explicit PASS and FAIL conditions.
 - Aim for 50–60 turns, with real-looking noise (logs, code, side topics) between planted facts. Put some changes so the old value and the new value land in different handoff segments.
-- Run `python -m unittest` to validate. After a real run, check **Probe health** in `summary.md`: a probe that `full` fails is broken, and a probe that `none` passes is guessable.
+- Run `python -m unittest` to validate. After a real run, check **Probe health** in `summary.md`: a probe that `full` fails is broken or beyond the model (read the answers to tell which), and a probe that `none` passes is guessable.
 
 ## Limitations
 
@@ -159,7 +170,7 @@ Rules:
 - **Small set.** 10 scenarios: 2 `dev` (used to tune prompts) and 8 `test` (frozen before any results, hashes in `scenarios/test_set.sha256`). Report numbers from `--split test` only. Confidence intervals are wide; read differences of a few points as noise.
 - **Teaching to the test.** The structured note's sections mirror the benchmark's fact types. We mitigate this by giving `strong_baseline` the same categories, and by fixing scenarios before tuning prompts, but the risk remains.
 - **Few models.** The default is one small local model (qwen2.5 7B), which also judges itself unless you pass `--judge-model`. In the pilot, the 7B judge only became reliable after the checkers were rewritten as "PASS only if ...; otherwise FAIL". Use `spotcheck.py` before trusting judge grades.
-- **Small models also apply memory unevenly.** Even with the full transcript, a 7B model breaks some rules. The "kept vs full" column scores each strategy only on probes the full transcript passes, which separates what the note lost from what the model can't do.
+- **Small models also apply memory unevenly.** Even with the full transcript, the 7B model breaks some rules and repeats every failed attempt it is asked to repeat (0 of 40 on the test set). The "kept vs full" column scores each strategy only on probes the full transcript passes, which separates what the note lost from what the model can't do.
 - **Short conversations.** The scenarios are 2–4k tokens, far below real sessions (100k+). The note size limit creates the compression pressure instead, so the compression ratios differ from production.
 - **Probes see only the note.** Real agents usually also keep the most recent turns verbatim.
 - **Approximations.** Note size is estimated as characters / 4. Bootstrap intervals resample items, not scenarios, so they are optimistic. Temperature 0 is not bit-identical across hardware and versions; the cache is what guarantees reruns.
@@ -179,7 +190,7 @@ Like CompactBench, AfterCompact uses repeated handoffs (each note built from the
 - **Behaviour, not just answers.** Most compaction and memory benchmarks ask questions about what survived. Half of AfterCompact's probes are tasks that tempt the mistake: retry the fix that failed, break the rule, book the restaurant that was ruled out. They check what the assistant *does*. That needs an LLM judge, which CompactBench avoids by design, so we publish the judge prompts, a spot-check script and agreement numbers.
 - **Failed attempts and retracted ideas as their own fact types,** alongside rules, decisions, changed facts and exact details.
 - **Hand-written, readable scenarios** in ten everyday domains (coding, data migration, finance, devops, legal, research, product, support, travel, home renovation). They're easy to audit and extend, but smaller and less adversarial than generated suites.
-- **A survival check before discard.** It quizzes the turns being dropped. Slipstream instead validates against the agent's next steps.
+- **A survival check before discard.** It quizzes the turns being dropped. Slipstream instead validates against the agent's next steps. On a 7B model it didn't help (see Results).
 - **Free and local by default:** a 7B model on a laptop, cached responses, one command.
 
 AfterCompact is a small, transparent probe set. It complements CompactBench and task-level agent benchmarks; it doesn't replace them.

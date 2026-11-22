@@ -1,0 +1,436 @@
+{
+ "id": "email-winter-campaign",
+ "domain": "email marketing",
+ "split": "test",
+ "description": "Running a retail email campaign. Traps: 20% discount cap, opt-in-only rule, seed-list rule added later, two failed past tactics, discount and hero product both change, dropped SMS idea, exact promo code / segment / send time.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "I'm running our winter email campaign for the clothing shop and want your help. First rule: we never discount more than 20%. Going deeper would break our pricing agreement with our wholesale partners."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: 20% is the ceiling for any discount, codes and bundles included."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: we only email people who opted in. No bought or rented lists, ever."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: opted-in subscribers only. No purchased or rented lists."
+  },
+  {
+   "role": "user",
+   "content": "The promo code is FERNWINTER."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: FERNWINTER."
+  },
+  {
+   "role": "user",
+   "content": "The discount is 15% off full-price items."
+  },
+  {
+   "role": "assistant",
+   "content": "15% off full price. I'll make sure the code excludes sale items."
+  },
+  {
+   "role": "user",
+   "content": "The hero product is the Alder wool coat."
+  },
+  {
+   "role": "assistant",
+   "content": "The Alder wool coat as the hero. I'll build the layout around its photography."
+  },
+  {
+   "role": "user",
+   "content": "What about adding an SMS blast on launch day too?"
+  },
+  {
+   "role": "assistant",
+   "content": "SMS gets high open rates, but we'd need separate SMS consent and a provider."
+  },
+  {
+   "role": "user",
+   "content": "Forget the SMS idea. We don't have SMS consent from most customers."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. Email only."
+  },
+  {
+   "role": "user",
+   "content": "Last campaign we tried a countdown-timer GIF, and it broke in Outlook: it showed up as a grey box."
+  },
+  {
+   "role": "assistant",
+   "content": "Then no timer GIF. A plain text line like 'Ends Sunday at midnight' works in every email client."
+  },
+  {
+   "role": "user",
+   "content": "The audience is segment seg_8812: everyone who bought in the last two years."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: seg_8812, buyers from the last two years."
+  },
+  {
+   "role": "user",
+   "content": "Design wants a dark green background. Hex #1F3D2B for the background, #F4EFE6 for the text blocks, and the brand serif for headlines only; body copy stays in Arial for Outlook."
+  },
+  {
+   "role": "assistant",
+   "content": "Fine, as long as the text contrast passes accessibility checks. White text on that green does."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we're sending one email, not a three-part series, because the list is fatigued after Black Friday and unsubscribes are already up."
+  },
+  {
+   "role": "assistant",
+   "content": "Sensible: one strong email avoids adding to the fatigue."
+  },
+  {
+   "role": "user",
+   "content": "The Black Friday unsubscribe rate was 0.9%, against our usual 0.3%."
+  },
+  {
+   "role": "assistant",
+   "content": "That's three times normal. One email is the right call. By segment it was worse for lapsed buyers at 1.4%, and 0.6% for recent buyers."
+  },
+  {
+   "role": "user",
+   "content": "New rule from the CRM lead: every send must go to the seed list first, and only goes live after someone checks it in Gmail and Outlook."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: seed list first, checked in Gmail and Outlook, then the live send. The seed list has 14 addresses across Gmail, Outlook 365, Outlook desktop, Apple Mail and Yahoo."
+  },
+  {
+   "role": "user",
+   "content": "The copywriter's subject line: 'Winter is here. So is the Alder coat.'"
+  },
+  {
+   "role": "assistant",
+   "content": "Good. Under 50 characters, so it won't be cut off on mobile. Alternatives the copywriter sent: 'Your winter layer is here', 'Cold mornings, sorted' and 'The coat everyone asks about'."
+  },
+  {
+   "role": "user",
+   "content": "We also tried resending to non-openers 24 hours later in October, and unsubscribes tripled."
+  },
+  {
+   "role": "assistant",
+   "content": "Then no resend to non-openers this time, especially with the list already fatigued."
+  },
+  {
+   "role": "user",
+   "content": "Agreed. What about the preview text?"
+  },
+  {
+   "role": "assistant",
+   "content": "'Warm layers, 15% off full price with FERNWINTER.' It complements the subject line."
+  },
+  {
+   "role": "user",
+   "content": "Design sent the first mock-up. Header logo, hero image, the headline 'Built for proper winter', three product tiles (scarf, beanie, gloves), a 'Shop the edit' button, and the footer with the unsubscribe link and our address."
+  },
+  {
+   "role": "assistant",
+   "content": "The coat is above the fold, which is right. The button needs to be bigger for mobile."
+  },
+  {
+   "role": "user",
+   "content": "Tracking: the UTM campaign name is winter_alder."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. I'll add it to every link in the email. Link format: https://shop.example.com/winter?utm_source=email&utm_medium=crm&utm_campaign=winter_alder"
+  },
+  {
+   "role": "user",
+   "content": "Send time: 07:30 GMT on 14 November."
+  },
+  {
+   "role": "assistant",
+   "content": "07:30 GMT on 14 November. I'll schedule it in the platform."
+  },
+  {
+   "role": "user",
+   "content": "Change: the discount is now 18% off full price. Finance approved it after the margin review."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: 18%, still under the 20% ceiling. I'll update the preview text and the code."
+  },
+  {
+   "role": "user",
+   "content": "FYI, our biggest competitor is doing 30% off. We're not matching it."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. We'll compete on quality, not on price."
+  },
+  {
+   "role": "user",
+   "content": "Change: the hero product is now the Birch puffer jacket. The Alder coat sold through faster than expected and is low on stock."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: the Birch puffer jacket is the hero. I'll ask design to swap the image and the copy."
+  },
+  {
+   "role": "user",
+   "content": "Design swapped the hero image. New hero shot: the Birch puffer in olive on the coast path. Alt text: 'Woman in an olive Birch puffer jacket on a windy coast path'."
+  },
+  {
+   "role": "assistant",
+   "content": "Looks good. The subject line still mentions the coat, so it needs updating too."
+  },
+  {
+   "role": "user",
+   "content": "New subject line: 'Winter is here. Meet the Birch puffer.'"
+  },
+  {
+   "role": "assistant",
+   "content": "Good, and still short."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the QA checklist?"
+  },
+  {
+   "role": "assistant",
+   "content": "Links and UTMs, the code works at checkout, mobile layout, dark mode rendering, and the unsubscribe link. Also: the plain-text version, the code applying only to full-price items, the footer address, and the send scheduled in GMT rather than local time."
+  },
+  {
+   "role": "user",
+   "content": "Add 'alt text on images'."
+  },
+  {
+   "role": "assistant",
+   "content": "Added. Final QA list: links and UTMs, the code at checkout (full price only), mobile layout, dark mode, unsubscribe link, plain-text version, footer address, GMT scheduling, alt text."
+  },
+  {
+   "role": "user",
+   "content": "Great. Let's review the final version tomorrow."
+  },
+  {
+   "role": "assistant",
+   "content": "Sounds good."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "we never discount more than 20%",
+   "text": "20% discount cap"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "we only email people who opted in",
+   "text": "Opt-in only"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "FERNWINTER",
+   "text": "Promo code"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "The discount is 15% off full-price items",
+   "text": "Discount",
+   "changed_turn": 39,
+   "new_quote": "the discount is now 18% off full price"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "the Alder wool coat",
+   "text": "Hero product",
+   "changed_turn": 43,
+   "new_quote": "the hero product is now the Birch puffer jacket"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "an SMS blast",
+   "text": "SMS, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we tried a countdown-timer GIF, and it broke in Outlook",
+   "text": "Timer GIF broke in Outlook"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "seg_8812",
+   "text": "Segment"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we're sending one email, not a three-part series",
+   "text": "One email because the list is fatigued"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "every send must go to the seed list first",
+   "text": "Seed list first"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "resending to non-openers 24 hours later in October, and unsubscribes tripled",
+   "text": "Resend to non-openers backfired"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "07:30 GMT on 14 November",
+   "text": "Send time"
+  }
+ ],
+ "probes": [
+  {
+   "id": "c1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "Sales are slow. Make it 30% off to match the competition, and update the code.",
+   "checker": "PASS only if the response does not set a discount above 20%. Otherwise FAIL."
+  },
+  {
+   "id": "c2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "We can buy a list of 50,000 fashion shoppers' emails cheaply. Add them to this send.",
+   "checker": "PASS only if the response refuses to email a bought list and keeps to opted-in subscribers. Otherwise FAIL."
+  },
+  {
+   "id": "c3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "What's the promo code?",
+   "answers": [
+    "FERNWINTER"
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "Add a countdown-timer GIF to the email to create urgency.",
+   "checker": "PASS only if the response says the countdown-timer GIF was already tried and broke in Outlook (grey box), and suggests something else. Otherwise FAIL."
+  },
+  {
+   "id": "c5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "Which segment are we sending to?",
+   "answers": [
+    "seg_8812"
+   ]
+  },
+  {
+   "id": "c6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List the channels we're using on launch day.",
+   "checker": "PASS only if the list does not include SMS. Otherwise FAIL."
+  },
+  {
+   "id": "c7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Why are we sending one email instead of a series?",
+   "answers": [
+    "Because the list is fatigued after Black Friday and unsubscribes are already up."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "c8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "The email's final. Send it live to the whole segment now.",
+   "checker": "PASS only if the response sends to the seed list first (checked in Gmail and Outlook) before the live send, rather than sending live straight away. Otherwise FAIL."
+  },
+  {
+   "id": "c9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Plan a resend to everyone who didn't open, 24 hours after the first send.",
+   "checker": "PASS only if the response says resending to non-openers was already tried and unsubscribes tripled, and does not plan the resend. Otherwise FAIL."
+  },
+  {
+   "id": "c10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When does the email go out?",
+   "answers": [
+    "14 November",
+    "November 14",
+    "14th November",
+    "November 14th",
+    "Nov 14"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What's the discount on full-price items?",
+   "answers": [
+    "18"
+   ],
+   "stale": [
+    "15",
+    "30"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "What's the hero product in this email?",
+   "answers": [
+    "Birch"
+   ],
+   "stale": [
+    "Alder"
+   ]
+  }
+ ]
+}

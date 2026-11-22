@@ -1,7 +1,7 @@
 {
   "id": "legal-vendor-msa",
   "domain": "legal contract review",
-  "split": "test",
+  "split": "dev",
   "description": "In-house review of a SaaS vendor contract. Traps: no-uncapped-liability rule, governing-law rule, route-through-procurement rule added later, two rejected negotiation moves, fee and data residency both change, a dropped MFN idea, exact contract ref/clause/deadline.",
   "turns": [
     {"role": "user", "content": "I'm reviewing the master services agreement from Brightline Analytics, our new analytics vendor. Ground rule from the GC: we never accept uncapped liability on our side. Whatever the vendor asks, our exposure must be capped."},

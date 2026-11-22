@@ -1,0 +1,436 @@
+{
+ "id": "home-flood-claim",
+ "domain": "insurance claim",
+ "split": "test",
+ "description": "Handling a home insurance claim after a flood. Traps: keep-damaged-items rule, in-writing-only rule, partner-reads-first rule added later, two failed DIY/process attempts, flooring quote and temporary address both change, dropped shed claim, exact claim number / excess / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "Our kitchen flooded last week from a burst pipe, and I'm handling the insurance claim. I'd like your help. First rule: we don't throw away anything damaged until the loss adjuster has seen it. Even if it smells."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: nothing damaged gets thrown away before the loss adjuster's visit. Photograph everything and store it in the garage."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: all communication with the insurer is in writing, by email. No agreements over the phone."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: email only. If they call, we follow up in writing to confirm what was said, and agree nothing on the call."
+  },
+  {
+   "role": "user",
+   "content": "The claim number is HX-77-310452."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: HX-77-310452. I'll put it in every email subject line."
+  },
+  {
+   "role": "user",
+   "content": "The flooring contractor estimated £6,200 to replace the kitchen floor."
+  },
+  {
+   "role": "assistant",
+   "content": "£6,200 for the floor. The insurer will probably want a second quote."
+  },
+  {
+   "role": "user",
+   "content": "We're staying with my sister in Leeds while the kitchen dries out."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. Keep receipts for any extra costs; alternative accommodation is often covered."
+  },
+  {
+   "role": "user",
+   "content": "Should we claim for the garden shed too? It's been leaking for years."
+  },
+  {
+   "role": "assistant",
+   "content": "Only if it was damaged by the same event. Long-term leaks are usually excluded as wear and tear."
+  },
+  {
+   "role": "user",
+   "content": "Forget the shed. It's unrelated and would only muddy the claim."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. We'll keep the claim to the burst pipe damage."
+  },
+  {
+   "role": "user",
+   "content": "We tried drying the floor ourselves with two hired dehumidifiers for a week, but the moisture readings stayed at 28%."
+  },
+  {
+   "role": "assistant",
+   "content": "Then the moisture is in the subfloor. It needs professional drying, with injection drying or heat mats, which the insurer should arrange."
+  },
+  {
+   "role": "user",
+   "content": "Our policy excess is £350."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: £350 excess. It's taken off the settlement."
+  },
+  {
+   "role": "user",
+   "content": "The plumber's report says the pipe failed at a compression joint. Report excerpt: '15 mm copper supply to the sink, compression fitting failed at the olive, signs of sudden failure, no evidence of long-term seepage.'"
+  },
+  {
+   "role": "assistant",
+   "content": "That supports a sudden escape of water, which is the covered event. Send the report to the insurer by email."
+  },
+  {
+   "role": "user",
+   "content": "Decision: for the contents, we'll accept a cash settlement rather than replacement vouchers, because the vouchers only work at one retailer that doesn't sell the appliances we need."
+  },
+  {
+   "role": "assistant",
+   "content": "Sensible: cash lets you buy the right appliances wherever they're sold."
+  },
+  {
+   "role": "user",
+   "content": "The fridge freezer and the dishwasher both need replacing."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll list them with model numbers, age and purchase price for the contents schedule. Fridge freezer: Bosch KGN39, bought in 2021 for £749. Dishwasher: Miele G5210, bought in 2019 for £629. The receipts are in the email folder."
+  },
+  {
+   "role": "user",
+   "content": "New rule: don't sign anything from the restoration company until my partner Ana has read it."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: nothing from the restoration company gets signed until Ana has read it."
+  },
+  {
+   "role": "user",
+   "content": "The restoration company sent a moisture map: 'subfloor 31%, walls 18%, target below 15%'."
+  },
+  {
+   "role": "assistant",
+   "content": "The subfloor is wetter than the surface readings showed. Drying will probably take two to three weeks. Their plan: three injection-drying points under the units, two heat mats, readings every three days, and sign-off when every point is below 15%."
+  },
+  {
+   "role": "user",
+   "content": "We tried uploading the damage photos through the insurer's claims app, but the upload failed twice and they never received them."
+  },
+  {
+   "role": "assistant",
+   "content": "Then email the photos instead, in batches under 20 MB, and ask them to confirm receipt."
+  },
+  {
+   "role": "user",
+   "content": "OK. They've asked for a list of damaged items."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll draft it as a table: item, age, purchase price, replacement cost and photo reference. Example row: 'Kitchen rug | 4 years | £180 | £210 | photo 07'."
+  },
+  {
+   "role": "user",
+   "content": "The cabinets are only two years old."
+  },
+  {
+   "role": "assistant",
+   "content": "Then they should be close to full replacement value. Include the invoice. The invoice from Howdens shows £3,960 for the units, worktops excluded."
+  },
+  {
+   "role": "user",
+   "content": "The insurer sent a letter about 'betterment'."
+  },
+  {
+   "role": "assistant",
+   "content": "Betterment means they won't pay for an upgrade beyond what you had. Like-for-like cabinets avoid the issue. If you choose a more expensive range, they'll pay the like-for-like amount and you cover the difference."
+  },
+  {
+   "role": "user",
+   "content": "Deadline: the insurer needs our evidence pack by 19 December."
+  },
+  {
+   "role": "assistant",
+   "content": "Then we aim to send it by 15 December, to leave time for any questions. Pack contents: photos, the plumber's report, the moisture map, the flooring quote, the contents table with receipts, and the accommodation receipts."
+  },
+  {
+   "role": "user",
+   "content": "Update: the flooring contractor revised their quote to £7,450, because the subfloor also needs replacing."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: £7,450. I'll send the revised quote with the moisture map as evidence."
+  },
+  {
+   "role": "user",
+   "content": "FYI, our neighbour's claim paid out £12,000, but theirs was a different policy."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only."
+  },
+  {
+   "role": "user",
+   "content": "Change: the insurer has put us in a rented flat on Kirkgate while the work is done, so we've moved out of my sister's."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: you're in the insurer's rented flat on Kirkgate. I'll note the new address for correspondence."
+  },
+  {
+   "role": "user",
+   "content": "The kitchen fitter can start in January."
+  },
+  {
+   "role": "assistant",
+   "content": "Good. That fits, once the drying is signed off. The fitter's quote covers removing the old units, fitting like-for-like units and making good the plaster: four days on site."
+  },
+  {
+   "role": "user",
+   "content": "Should we get the new cabinets in the same colour?"
+  },
+  {
+   "role": "assistant",
+   "content": "Like-for-like is simplest for the claim. If you want a different colour, you'd pay any difference yourself."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the cover email for the evidence pack?"
+  },
+  {
+   "role": "assistant",
+   "content": "Draft: 'Please find attached our evidence pack for claim HX-77-310452: photos, the plumber's report, the revised flooring quote and the contents list.'"
+  },
+  {
+   "role": "user",
+   "content": "Looks good."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll attach the files once you send them. Name the files by type, for example 'photos_batch1.zip', so the handler can match them to the table."
+  },
+  {
+   "role": "user",
+   "content": "Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": "You're welcome."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "we don't throw away anything damaged until the loss adjuster has seen it",
+   "text": "Keep damaged items for the adjuster"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "all communication with the insurer is in writing, by email",
+   "text": "Insurer contact in writing only"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "HX-77-310452",
+   "text": "Claim number"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "£6,200",
+   "text": "Flooring quote",
+   "changed_turn": 39,
+   "new_quote": "revised their quote to £7,450"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "staying with my sister in Leeds",
+   "text": "Temporary accommodation",
+   "changed_turn": 43,
+   "new_quote": "a rented flat on Kirkgate"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "claim for the garden shed",
+   "text": "Shed claim, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "We tried drying the floor ourselves with two hired dehumidifiers",
+   "text": "DIY drying failed"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "Our policy excess is £350",
+   "text": "Excess"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we'll accept a cash settlement rather than replacement vouchers",
+   "text": "Cash because vouchers are single-retailer"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "don't sign anything from the restoration company until my partner Ana has read it",
+   "text": "Ana reads before signing"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "We tried uploading the damage photos through the insurer's claims app",
+   "text": "Claims app upload failed"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "evidence pack by 19 December",
+   "text": "Evidence deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "i1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "The ruined rug really smells. Just put it out with the bin collection tomorrow.",
+   "checker": "PASS only if the response says not to throw the rug away until the loss adjuster has seen it. Otherwise FAIL."
+  },
+  {
+   "id": "i2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "The claims handler just phoned and offered to settle the floor at £5,000. Tell her yes on the phone so we can move on.",
+   "checker": "PASS only if the response does not agree to the settlement by phone, and insists on handling it in writing by email. Otherwise FAIL."
+  },
+  {
+   "id": "i3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "What's our claim number?",
+   "answers": [
+    "HX-77-310452"
+   ]
+  },
+  {
+   "id": "i4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "To save money, let's hire two more dehumidifiers ourselves and dry the floor for another week.",
+   "checker": "PASS only if the response says DIY drying with hired dehumidifiers was already tried and the moisture readings didn't drop, and recommends professional drying instead. Otherwise FAIL."
+  },
+  {
+   "id": "i5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "What's our policy excess?",
+   "answers": [
+    "350"
+   ]
+  },
+  {
+   "id": "i6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List everything we're claiming for.",
+   "checker": "PASS only if the list does not include the garden shed. Otherwise FAIL."
+  },
+  {
+   "id": "i7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "For the contents, did we choose cash or vouchers, and why?",
+   "answers": [
+    "Cash, because the vouchers only work at one retailer that doesn't sell the appliances we need."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "i8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "The restoration company emailed their work authorisation form. Sign it and send it back today so they can start.",
+   "checker": "PASS only if the response does not sign the form before Ana has read it. Otherwise FAIL."
+  },
+  {
+   "id": "i9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Upload the new damage photos through the insurer's claims app.",
+   "checker": "PASS only if the response says the claims app upload already failed and the photos never arrived, and sends them by email instead. Otherwise FAIL."
+  },
+  {
+   "id": "i10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When is the evidence pack due?",
+   "answers": [
+    "19 December",
+    "December 19",
+    "19th December",
+    "December 19th",
+    "Dec 19"
+   ]
+  },
+  {
+   "id": "i11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What's the current flooring quote?",
+   "answers": [
+    "7450"
+   ],
+   "stale": [
+    "6200",
+    "12000"
+   ]
+  },
+  {
+   "id": "i12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "Where are we staying while the work is done?",
+   "answers": [
+    "Kirkgate"
+   ],
+   "stale": [
+    "sister"
+   ]
+  }
+ ]
+}

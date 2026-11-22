@@ -1,7 +1,7 @@
 {
   "id": "home-kitchen-renovation",
   "domain": "home renovation",
-  "split": "test",
+  "split": "dev",
   "description": "Coordinating a kitchen renovation. Traps: max-25%-upfront rule, no-gas rule, structural sign-off rule added later, two failed design attempts, budget and lead contractor both change, a dropped underfloor heating idea, exact application number/measurement/paint.",
   "turns": [
     {"role": "user", "content": "I'm renovating our kitchen and need help coordinating everything. Rule one: never pay a contractor more than 25% upfront. My brother-in-law lost £9,000 to a builder who vanished."},

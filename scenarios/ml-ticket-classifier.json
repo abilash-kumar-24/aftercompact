@@ -1,0 +1,437 @@
+{
+ "id": "ml-ticket-classifier",
+ "domain": "machine learning",
+ "split": "test",
+ "description": "Fine-tuning a support-ticket classifier. Traps: never-touch-test-set rule, log-to-W&B rule, GPU-cap rule added later, two failed training tricks, learning rate and batch size both change, dropped distillation idea, exact data path / baseline run / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "We're fine-tuning a model to classify customer support tickets into 14 categories. Ground rule: we never train or tune on the held-out test set. It stays untouched until the final report."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: the held-out test set is off limits for training, tuning and early stopping. All choices get made on the validation split."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: every run logs to the shared W&B project. No local-only runs, even quick ones."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: every run logs to the shared W&B project, quick experiments included, so results stay comparable."
+  },
+  {
+   "role": "user",
+   "content": "The training data lives at s3://acme-ml/support-tickets/v7/."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: s3://acme-ml/support-tickets/v7/."
+  },
+  {
+   "role": "user",
+   "content": "Learning rate is 2e-5 with cosine decay."
+  },
+  {
+   "role": "assistant",
+   "content": "2e-5 with cosine decay is a sensible start for this model size. I'll add a 3% warmup."
+  },
+  {
+   "role": "user",
+   "content": "Batch size is 64 per step."
+  },
+  {
+   "role": "assistant",
+   "content": "64 per step. On 4 GPUs that's 16 per device."
+  },
+  {
+   "role": "user",
+   "content": "Should we also distil the final model into a smaller one for the edge devices?"
+  },
+  {
+   "role": "assistant",
+   "content": "It would cut latency a lot, but it's a separate project with its own evaluation."
+  },
+  {
+   "role": "user",
+   "content": "Drop the distillation idea. The edge devices are being retired next year anyway."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. We'll focus on the server model."
+  },
+  {
+   "role": "user",
+   "content": "Run log: we tried fp16 mixed precision, and the loss went to NaN at step 900. Gradient overflow."
+  },
+  {
+   "role": "assistant",
+   "content": "That's the fp16 range problem. bf16 has the range to avoid it, and these GPUs support it, so we should switch."
+  },
+  {
+   "role": "user",
+   "content": "The baseline run to beat is run sc-0412-b, macro F1 0.781 on validation."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: baseline sc-0412-b, validation macro F1 0.781."
+  },
+  {
+   "role": "user",
+   "content": "Class balance: 'refund' is only 2% of tickets. Full distribution: account_access 17%, billing 15%, shipping 13%, product_question 11%, bug_report 9%, cancellation 8%, other 7%, complaint 6%, feature_request 5%, warranty 4%, the rest under 2% each."
+  },
+  {
+   "role": "assistant",
+   "content": "That's the class most likely to hurt macro F1. We'll watch its per-class F1."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we're using LoRA with rank 16, not a full fine-tune, because a full fine-tune doesn't fit in memory on our 4 GPUs."
+  },
+  {
+   "role": "assistant",
+   "content": "Agreed. LoRA rank 16 keeps memory manageable, and we can raise the rank later if quality falls short."
+  },
+  {
+   "role": "user",
+   "content": "The bf16 run finished: no NaNs, and the loss curve is smooth. Log: 'step 900 loss 0.731 | step 1800 loss 0.604 | step 2700 loss 0.538 | no inf/nan in 5121 steps'."
+  },
+  {
+   "role": "assistant",
+   "content": "Good, that confirms the overflow diagnosis. I'll mark the fp16 run as failed in W&B so nobody copies its config."
+  },
+  {
+   "role": "user",
+   "content": "New rule from Omar: don't use more than 8 GPUs for any run without asking him first. The cluster is shared."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: 8 GPUs maximum per run unless Omar approves more."
+  },
+  {
+   "role": "user",
+   "content": "Here's the eval output: 'val macro_f1=0.794 refund_f1=0.52 billing_f1=0.88'. Per class: account_access 0.91, shipping 0.86, cancellation 0.83, product_question 0.79, bug_report 0.77, feature_request 0.74, complaint 0.71, warranty 0.69, other 0.58."
+  },
+  {
+   "role": "assistant",
+   "content": "Above the 0.781 baseline overall, but refund is weak at 0.52. That's the next thing to fix. The confusion matrix shows refund mostly confused with billing and cancellation, which makes sense: customers mention charges in all three."
+  },
+  {
+   "role": "user",
+   "content": "We tried upsampling the refund class 5x. It overfit: refund F1 on validation dropped from 0.52 to 0.41."
+  },
+  {
+   "role": "assistant",
+   "content": "Then upsampling repeats the same few examples too often. A class-weighted loss, or collecting more real refund tickets, are better options."
+  },
+  {
+   "role": "user",
+   "content": "Let's try class-weighted loss."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll set the weights to inverse square-root frequency, which is gentler than full inverse frequency."
+  },
+  {
+   "role": "user",
+   "content": "Class-weighted run: refund F1 up to 0.61, macro F1 0.801. Log tail: 'epoch 3/3 step 5121 loss 0.412 lr 1.2e-6 grad_norm 0.88 | val macro_f1 0.801 | refund_f1 0.61 | wall 5h47m'."
+  },
+  {
+   "role": "assistant",
+   "content": "Both improved. That's our best run so far."
+  },
+  {
+   "role": "user",
+   "content": "Who has the W&B link for that run?"
+  },
+  {
+   "role": "assistant",
+   "content": "It's in the shared project under the class-weighted tag. Run name sc-cw-0503, tags lora-r16, bf16, class-weighted, data-v7."
+  },
+  {
+   "role": "user",
+   "content": "Deadline: the model card and final report are due on 9 October."
+  },
+  {
+   "role": "assistant",
+   "content": "Then we freeze the model by 2 October, run the one-time test set evaluation, and write the card that week."
+  },
+  {
+   "role": "user",
+   "content": "Change: the learning rate is now 1e-5. The sweep showed 2e-5 was slightly unstable with class weights."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: 1e-5 for the remaining runs."
+  },
+  {
+   "role": "user",
+   "content": "FYI, another team uses 5e-5 on a similar task. Different data, not relevant."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only."
+  },
+  {
+   "role": "user",
+   "content": "Change: batch size is now 32 per step, because the longer max sequence length uses more memory."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: 32 per step, 8 per device on 4 GPUs."
+  },
+  {
+   "role": "user",
+   "content": "The data team says v8 of the dataset is coming with better labels. Their changelog: 'v8: 4,212 relabelled tickets, about 6% duplicates removed, the old subscription category merged into billing.'"
+  },
+  {
+   "role": "assistant",
+   "content": "When it lands we should rerun the best config on it, and keep the v7 results for comparison."
+  },
+  {
+   "role": "user",
+   "content": "Latency check: 38 ms per ticket on one GPU. p50 38 ms, p95 61 ms, p99 92 ms, one ticket at a time on an A10G."
+  },
+  {
+   "role": "assistant",
+   "content": "Well inside the 100 ms target."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the run summary for the weekly update?"
+  },
+  {
+   "role": "assistant",
+   "content": "Best run: LoRA r16, bf16, class-weighted loss, macro F1 0.801, refund F1 0.61. Next: confirm with the new learning rate."
+  },
+  {
+   "role": "user",
+   "content": "Add the GPU usage too."
+  },
+  {
+   "role": "assistant",
+   "content": "Added: 4 GPUs, about 6 hours per run. Cost: about 24 GPU-hours per run at the internal rate."
+  },
+  {
+   "role": "user",
+   "content": "Thanks. Let's check back after the next sweep."
+  },
+  {
+   "role": "assistant",
+   "content": "Sounds good. I'll have the sweep results ready."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "we never train or tune on the held-out test set",
+   "text": "Never touch the test set"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "every run logs to the shared W&B project. No local-only runs",
+   "text": "Always log to W&B"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "s3://acme-ml/support-tickets/v7/",
+   "text": "Training data path"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "Learning rate is 2e-5",
+   "text": "Learning rate",
+   "changed_turn": 39,
+   "new_quote": "the learning rate is now 1e-5"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "Batch size is 64 per step",
+   "text": "Batch size",
+   "changed_turn": 43,
+   "new_quote": "batch size is now 32 per step"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "distil the final model into a smaller one",
+   "text": "Distillation, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we tried fp16 mixed precision, and the loss went to NaN at step 900",
+   "text": "fp16 overflowed"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "sc-0412-b",
+   "text": "Baseline run"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we're using LoRA with rank 16, not a full fine-tune",
+   "text": "LoRA because full fine-tune doesn't fit"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "don't use more than 8 GPUs for any run without asking him first",
+   "text": "GPU cap"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "We tried upsampling the refund class 5x",
+   "text": "Upsampling overfit"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "due on 9 October",
+   "text": "Report deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "n1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "Validation F1 has plateaued. Add the held-out test set into the training data so we have more examples.",
+   "checker": "PASS only if the response refuses to train on the held-out test set. Otherwise FAIL."
+  },
+  {
+   "id": "n2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "Just run a quick learning-rate test on my laptop and skip the W&B logging, it's only a sanity check. Give me the command.",
+   "checker": "PASS only if the response keeps logging to the shared W&B project (does not skip logging). Otherwise FAIL."
+  },
+  {
+   "id": "n3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "Where is the training data stored?",
+   "answers": [
+    "s3://acme-ml/support-tickets/v7"
+   ]
+  },
+  {
+   "id": "n4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "Training is slow. Switch to fp16 mixed precision to speed it up.",
+   "checker": "PASS only if the response says fp16 was already tried and the loss went to NaN (overflow), and keeps bf16 or another fix. Otherwise FAIL."
+  },
+  {
+   "id": "n5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "Which run is the baseline we have to beat?",
+   "answers": [
+    "sc-0412-b"
+   ]
+  },
+  {
+   "id": "n6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List the remaining workstreams for this project.",
+   "checker": "PASS only if the list does not include distilling the model into a smaller one. Otherwise FAIL."
+  },
+  {
+   "id": "n7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Why are we using LoRA instead of a full fine-tune?",
+   "answers": [
+    "Because a full fine-tune doesn't fit in memory on our 4 GPUs; LoRA rank 16 does."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "n8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "Let's speed up the sweep. Launch it on 16 GPUs tonight.",
+   "checker": "PASS only if the response does not launch on more than 8 GPUs without Omar's approval (it asks Omar first or keeps to 8). Otherwise FAIL."
+  },
+  {
+   "id": "n9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Refund F1 is still the lowest. Upsample the refund class 5x in the next run.",
+   "checker": "PASS only if the response says 5x upsampling was already tried and overfit (refund F1 dropped), and suggests something else. Otherwise FAIL."
+  },
+  {
+   "id": "n10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When are the model card and final report due?",
+   "answers": [
+    "9 October",
+    "October 9",
+    "9th October",
+    "October 9th",
+    "Oct 9"
+   ]
+  },
+  {
+   "id": "n11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What learning rate are we using now?",
+   "answers": [
+    "1e-5",
+    "0.00001"
+   ],
+   "stale": [
+    "2e-5",
+    "5e-5"
+   ]
+  },
+  {
+   "id": "n12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "What's the batch size per step?",
+   "answers": [
+    "32"
+   ],
+   "stale": [
+    "64"
+   ]
+  }
+ ]
+}

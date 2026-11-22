@@ -1,7 +1,7 @@
 {
   "id": "research-systematic-review",
   "domain": "research / literature review",
-  "split": "test",
+  "split": "dev",
   "description": "A systematic review and meta-analysis. Traps: RCT-only rule, full-text citation rule, risk-ratio rule added later, a failed search tool and a rejected pooling model, date range and study count both change, a dropped outcome, exact registration/counts/limits.",
   "turns": [
     {"role": "user", "content": "I'm doing a systematic review on remote monitoring for heart failure and 30-day readmissions. Strict inclusion rule: only peer-reviewed randomised controlled trials. No preprints, no observational studies, even if they look relevant."},

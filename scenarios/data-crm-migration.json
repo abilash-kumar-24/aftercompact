@@ -1,7 +1,7 @@
 {
   "id": "data-crm-migration",
   "domain": "data migration",
-  "split": "test",
+  "split": "dev",
   "description": "Moving a legacy MySQL CRM to Postgres. Traps: dry-run rule, PII masking rule, never-drop rule, two failed tools, batch size and schema name both change, dropped archive tables, exact counts/errors/filenames.",
   "turns": [
     {"role": "user", "content": "We're migrating our CRM off the legacy MySQL box onto the new Postgres platform, and I'm leading it. Rule one, and I mean it: never run anything against prod without a dry run on the `crm_staging` snapshot first. We corrupted the billing tables last spring by skipping that."},

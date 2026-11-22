@@ -1,7 +1,7 @@
 {
   "id": "support-enterprise-escalation",
   "domain": "customer support",
-  "split": "test",
+  "split": "dev",
   "description": "Enterprise customer escalation over failing webhooks. Traps: no-credit-promises rule, always-cc-the-CTO rule, no-internal-RCA rule added later, two failed responses, main contact and renewal date both change, a dropped on-site idea, exact ticket/endpoint/date.",
   "turns": [
     {"role": "user", "content": "Escalation from Halden Logistics, one of our biggest accounts: their shipment webhooks have been failing for two days. I'm the CSM. Rule from my VP: never promise a refund or credit amount in writing. Only finance, Ravi, can approve credits."},

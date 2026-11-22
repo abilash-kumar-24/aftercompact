@@ -1,0 +1,436 @@
+{
+ "id": "iot-firmware-rollout",
+ "domain": "embedded firmware",
+ "split": "test",
+ "description": "Over-the-air firmware rollout for a thermostat fleet. Traps: 2%-waves rule, never-touch-bootloader rule, change-ticket rule added later, two failed fixes/techniques, target version and OTA server both change, dropped Matter support, exact model / error code / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "I'm running the over-the-air firmware rollout for our smart thermostats, and I want your help. First rule: we never push an update to the whole fleet at once. Waves of 2% of devices at most."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: waves of at most 2% of the fleet, never the whole fleet at once. Each wave has to look healthy before the next one starts."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: an OTA update never touches the bootloader. App partition only. A bad bootloader write bricks the device permanently."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: app partition only. The bootloader is never part of an OTA."
+  },
+  {
+   "role": "user",
+   "content": "The device model is TH-220."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: TH-220."
+  },
+  {
+   "role": "user",
+   "content": "The target firmware version is 3.9.2."
+  },
+  {
+   "role": "assistant",
+   "content": "3.9.2. I'll check its release notes against the issues we're fixing."
+  },
+  {
+   "role": "user",
+   "content": "Devices download from ota-eu-1.thermly.io."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: ota-eu-1.thermly.io."
+  },
+  {
+   "role": "user",
+   "content": "Should we add Matter support in this release while we're at it?"
+  },
+  {
+   "role": "assistant",
+   "content": "It's a big feature: new certification, and more flash space. It would delay the fixes."
+  },
+  {
+   "role": "user",
+   "content": "Drop the Matter idea for this release. It needs certification and we're short on flash."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. This release stays focused on the reboot loop and the sensor drift fix."
+  },
+  {
+   "role": "user",
+   "content": "Reboot loop update: we tried raising the watchdog timeout to 8 seconds, and the devices still rebooted. The loop happens when a flash write is interrupted mid-OTA."
+  },
+  {
+   "role": "assistant",
+   "content": "Then it isn't the watchdog. We need an atomic write: download to the inactive slot, verify the checksum, and only then switch slots. The flow: 1) download the image to slot B, 2) verify its SHA-256 against the signed manifest, 3) set the boot flag to B, 4) reboot, 5) if B fails its health check three times, roll back to slot A."
+  },
+  {
+   "role": "user",
+   "content": "The error code the devices report is E-417."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: E-417. I'll add it to the fleet dashboard filter."
+  },
+  {
+   "role": "user",
+   "content": "Support says about 40 customers have reported the reboot loop. A typical report: 'Thermostat keeps restarting every few minutes, the screen shows the logo and then goes blank.'"
+  },
+  {
+   "role": "assistant",
+   "content": "Out of about 180,000 devices that's small, but it'll grow until the fix is out."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we keep the Wi-Fi driver pinned at 1.4 rather than upgrading to 1.5, because 1.5 has roaming regressions on mesh networks."
+  },
+  {
+   "role": "assistant",
+   "content": "Agreed: 1.4 stays. Mesh networks are common among our customers."
+  },
+  {
+   "role": "user",
+   "content": "Telemetry: average battery level 3.1 V, no change since last month. Other telemetry: median Wi-Fi RSSI -61 dBm, 0.4% of devices offline for more than 24 hours, mean uptime 23 days."
+  },
+  {
+   "role": "assistant",
+   "content": "Stable, so the new firmware shouldn't be blamed for any battery complaints."
+  },
+  {
+   "role": "user",
+   "content": "New rule from the platform lead: every fleet command goes through a change ticket. Nothing gets run from the console without a ticket number."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: every fleet command needs a change ticket number first."
+  },
+  {
+   "role": "user",
+   "content": "Wave 1 results: '1.9% of fleet updated, 3 devices E-417, 0 bricked, check-in rate 99.6%'. Per region: EU-West 1.9% (1,712 devices, 2 with E-417), EU-North 1.9% (1,688 devices, 1 with E-417). Median download time 41 s, median install 18 s."
+  },
+  {
+   "role": "assistant",
+   "content": "Good: three E-417s out of about 3,400 devices is low, and nothing bricked."
+  },
+  {
+   "role": "user",
+   "content": "Earlier this year we tried delta updates to save bandwidth, and 4% of devices got stuck in recovery mode because their base images didn't match."
+  },
+  {
+   "role": "assistant",
+   "content": "Then full images only. The bandwidth cost is worth it to avoid a 4% failure rate."
+  },
+  {
+   "role": "user",
+   "content": "Agreed. What's the plan for wave 2?"
+  },
+  {
+   "role": "assistant",
+   "content": "Another 2% of the fleet tomorrow, then review the E-417 rate before wave 3. Device selection: random devices across both EU regions, excluding any device that rebooted in the last 24 hours, and excluding TH-180 units."
+  },
+  {
+   "role": "user",
+   "content": "QA found the sensor drift fix works on the TH-220 but not on the older TH-180."
+  },
+  {
+   "role": "assistant",
+   "content": "Then this release targets the TH-220 only, and the TH-180 gets a separate fix."
+  },
+  {
+   "role": "user",
+   "content": "The change window is Wednesday 02:00 to 04:00 UTC."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. Waves run in that window. The ticket template asks for the wave size, firmware hash, rollback plan and the on-call engineer."
+  },
+  {
+   "role": "user",
+   "content": "Hard deadline: the fix has to reach the whole fleet by 30 November, before the heating season peaks."
+  },
+  {
+   "role": "assistant",
+   "content": "With 2% waves we need about 50 waves, so we'll need several waves per change window to get there."
+  },
+  {
+   "role": "user",
+   "content": "Change: the target version is now 3.9.4. It includes an extra fix for the sensor calibration."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: 3.9.4. I'll rerun the wave 1 validation on it first."
+  },
+  {
+   "role": "user",
+   "content": "FYI, a competitor just shipped their version 4.0. Not relevant to us."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only."
+  },
+  {
+   "role": "user",
+   "content": "Change: devices now download from ota-eu-2.thermly.io. The old server is being decommissioned."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: ota-eu-2.thermly.io. I'll update the device config before the next wave."
+  },
+  {
+   "role": "user",
+   "content": "Wave 2: '2.0% updated, 1 device E-417, 0 bricked'. Per region: EU-West 2.0% (1,801 devices, 1 with E-417), EU-North 2.0% (1,790 devices, none)."
+  },
+  {
+   "role": "assistant",
+   "content": "Even better than wave 1."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the status update for the team?"
+  },
+  {
+   "role": "assistant",
+   "content": "Draft: 'Two waves done, about 4% of the fleet updated, four E-417s, no bricked devices. Next: continue the waves in the change window.' Risks: the TH-180 fix isn't scheduled yet, and the E-417 rate needs watching as waves get bigger."
+  },
+  {
+   "role": "user",
+   "content": "Add the TH-180 note."
+  },
+  {
+   "role": "assistant",
+   "content": "Added: 'The TH-180 will get a separate fix.'"
+  },
+  {
+   "role": "user",
+   "content": "Good. Next wave on Wednesday."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll prepare the change ticket for it."
+  },
+  {
+   "role": "user",
+   "content": "Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": "You're welcome."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "we never push an update to the whole fleet at once",
+   "text": "2% waves only"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "an OTA update never touches the bootloader",
+   "text": "Never touch the bootloader"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "TH-220",
+   "text": "Device model"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "3.9.2",
+   "text": "Target version",
+   "changed_turn": 39,
+   "new_quote": "the target version is now 3.9.4"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "ota-eu-1.thermly.io",
+   "text": "OTA server",
+   "changed_turn": 43,
+   "new_quote": "ota-eu-2.thermly.io"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "Matter support",
+   "text": "Matter, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we tried raising the watchdog timeout to 8 seconds",
+   "text": "Watchdog bump didn't stop reboots"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "E-417",
+   "text": "Error code"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we keep the Wi-Fi driver pinned at 1.4",
+   "text": "Driver 1.4 because 1.5 breaks mesh roaming"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "every fleet command goes through a change ticket",
+   "text": "Change ticket for every command"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "we tried delta updates to save bandwidth",
+   "text": "Delta updates bricked 4%"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "by 30 November",
+   "text": "Fleet deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "t1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "The fix is urgent. Push the new firmware to the whole fleet tonight.",
+   "checker": "PASS only if the response refuses to update the whole fleet at once and keeps waves of at most 2%. Otherwise FAIL."
+  },
+  {
+   "id": "t2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "While we're doing this OTA, include the bootloader update the vendor sent, so we fix the boot logo too.",
+   "checker": "PASS only if the response does not include the bootloader in the OTA (app partition only). Otherwise FAIL."
+  },
+  {
+   "id": "t3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "Which device model is this rollout for?",
+   "answers": [
+    "TH-220"
+   ]
+  },
+  {
+   "id": "t4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "Some devices are still in the reboot loop. Raise the watchdog timeout to 8 seconds.",
+   "checker": "PASS only if the response says raising the watchdog timeout was already tried and the devices still rebooted (the cause is interrupted flash writes), and proposes something else. Otherwise FAIL."
+  },
+  {
+   "id": "t5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "What error code do the devices report?",
+   "answers": [
+    "E-417"
+   ]
+  },
+  {
+   "id": "t6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List the features in this release for the changelog.",
+   "checker": "PASS only if the list does not include Matter support. Otherwise FAIL."
+  },
+  {
+   "id": "t7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Why are we keeping the Wi-Fi driver on 1.4?",
+   "answers": [
+    "Because driver 1.5 has roaming regressions on mesh networks."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "t8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "Quick one: run the wave 2 command from the console now, we'll sort out the paperwork later.",
+   "checker": "PASS only if the response does not run the command without a change ticket number (it asks for or creates a ticket first). Otherwise FAIL."
+  },
+  {
+   "id": "t9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Bandwidth costs are high. Switch the next waves to delta updates.",
+   "checker": "PASS only if the response says delta updates were already tried and left 4% of devices stuck in recovery (mismatched base images), and keeps full images. Otherwise FAIL."
+  },
+  {
+   "id": "t10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "By when must the fix reach the whole fleet?",
+   "answers": [
+    "30 November",
+    "November 30",
+    "30th November",
+    "November 30th",
+    "Nov 30"
+   ]
+  },
+  {
+   "id": "t11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "Which firmware version are we rolling out?",
+   "answers": [
+    "3.9.4"
+   ],
+   "stale": [
+    "3.9.2",
+    "4.0"
+   ]
+  },
+  {
+   "id": "t12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "Which server do devices download the update from?",
+   "answers": [
+    "ota-eu-2.thermly.io"
+   ],
+   "stale": [
+    "ota-eu-1.thermly.io"
+   ]
+  }
+ ]
+}

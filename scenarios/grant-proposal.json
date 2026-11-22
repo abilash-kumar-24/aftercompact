@@ -1,0 +1,439 @@
+{
+ "id": "grant-proposal",
+ "domain": "grant writing",
+ "split": "test",
+ "description": "Writing a research grant proposal. Traps: page-limit rule, don't-name-the-hospital rule, budget-via-grants-office rule added later, two failed past approaches, budget and duration both change, dropped health economics package, exact call ref / cost centre / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "We're writing a grant proposal for a falls-prevention programme for older adults, and I'd like help keeping it on track. First rule: the project narrative must stay within 15 pages. The funder rejects longer ones without review."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: 15 pages maximum for the narrative, checked every time we add a section."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: never name the partner hospital in the public summary. They haven't approved being named publicly yet."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: the public summary says 'a regional NHS hospital trust', never the name."
+  },
+  {
+   "role": "user",
+   "content": "The funding call reference is PHR-24/118."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: call reference PHR-24/118."
+  },
+  {
+   "role": "user",
+   "content": "The total budget we're requesting is £412,000."
+  },
+  {
+   "role": "assistant",
+   "content": "£412,000. The big lines will be staff, the exercise instructors and participant costs."
+  },
+  {
+   "role": "user",
+   "content": "Project duration is 36 months."
+  },
+  {
+   "role": "assistant",
+   "content": "36 months: I'll lay out the work packages and milestones over three years."
+  },
+  {
+   "role": "user",
+   "content": "Should we add a separate health economics work package?"
+  },
+  {
+   "role": "assistant",
+   "content": "Reviewers like cost-effectiveness data, but a full health economics package needs an economist and a bigger budget."
+  },
+  {
+   "role": "user",
+   "content": "Drop the health economics package. We don't have an economist, and the call doesn't require it."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. We'll mention cost data as something for a future, larger trial."
+  },
+  {
+   "role": "user",
+   "content": "Recruitment: in the pilot we tried recruiting through GP mailouts, and only 2% of people responded."
+  },
+  {
+   "role": "assistant",
+   "content": "Then mailouts aren't enough. Recruiting through community exercise classes and the hospital's falls clinic would reach people more directly."
+  },
+  {
+   "role": "user",
+   "content": "The cost centre for the grants office is RC-5582."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: cost centre RC-5582."
+  },
+  {
+   "role": "user",
+   "content": "The reviewer guidance says patient and public involvement should be visible throughout."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll add PPI to every work package, not just one section at the end. Concretely: a PPI co-applicant, a panel meeting each quarter, paid at the NIHR involvement rates, and PPI members on the trial steering committee."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we're using a stepped-wedge design rather than a parallel-group trial, because all six sites want the programme eventually and wouldn't accept being a control forever."
+  },
+  {
+   "role": "assistant",
+   "content": "Sensible: in a stepped-wedge design every site gets the programme, in a random order, which keeps them on board."
+  },
+  {
+   "role": "user",
+   "content": "Our statistician says we need 24 participants per site per step."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted. I'll put that in the sample size section with her justification. Her note: 'With 6 sites, 4 steps and 24 per site per step, an ICC of 0.05 and a CAC of 0.8, we have 85% power to detect a 25% reduction in fall rate at alpha 0.05.'"
+  },
+  {
+   "role": "user",
+   "content": "New rule from the grants office: all budget changes go through Martina. Never edit the budget directly in the funder's portal."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: budget changes go to Martina, never straight into the portal."
+  },
+  {
+   "role": "user",
+   "content": "Draft page count right now: 13.5 pages."
+  },
+  {
+   "role": "assistant",
+   "content": "That leaves 1.5 pages for the dissemination plan and the PPI section. Current sections: background 2 pages, aims 1, design 3, intervention 2, sample size 1, analysis 1.5, PPI 1, management 1, plus 1 page of figures."
+  },
+  {
+   "role": "user",
+   "content": "Background: we applied to this funder last year with a cluster RCT design, and reviewers said it was underpowered with only six sites."
+  },
+  {
+   "role": "assistant",
+   "content": "Then the stepped-wedge design also answers that criticism. I'll explain the power gain explicitly."
+  },
+  {
+   "role": "user",
+   "content": "Can you draft the lay summary?"
+  },
+  {
+   "role": "assistant",
+   "content": "Drafting: 'Falls are the leading cause of injury for people over 65. We will test a community exercise programme with a regional NHS hospital trust...' '...Participants will attend two 50-minute strength and balance sessions a week for six months, led by trained instructors in local leisure centres and church halls. We will measure falls, fear of falling and quality of life, and older people will help design the sessions.'"
+  },
+  {
+   "role": "user",
+   "content": "Good. Keep it under 300 words."
+  },
+  {
+   "role": "assistant",
+   "content": "It's 280 words now."
+  },
+  {
+   "role": "user",
+   "content": "Letters of support are coming from two charities."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll list them in the partners section once they arrive. The charities are Age Forward, a regional older people's charity, and the Steady Steps Trust, which runs community exercise classes in four of our six towns."
+  },
+  {
+   "role": "user",
+   "content": "Deadline: the call closes at 13:00 on 28 January. Late submissions aren't accepted."
+  },
+  {
+   "role": "assistant",
+   "content": "Then internal sign-off by 21 January, and the final upload by 26 January for a buffer. I'll add a reminder for the 21 January sign-off meeting with the head of department."
+  },
+  {
+   "role": "user",
+   "content": "Budget change: Martina trimmed the request to £389,500 after removing duplicated travel costs."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: £389,500. I'll update the summary table and the justification."
+  },
+  {
+   "role": "user",
+   "content": "FYI, a similar project got £520,000 last round. Different scale, not relevant."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only."
+  },
+  {
+   "role": "user",
+   "content": "Change: we're shortening the project to 30 months, because the funder's guidance now caps this call at 30 months."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: 30 months. I'll compress the timeline and the step schedule."
+  },
+  {
+   "role": "user",
+   "content": "The statistician confirmed the power calculation still works over 30 months."
+  },
+  {
+   "role": "assistant",
+   "content": "Good. I'll add her updated note to the appendix. I'll also note in the appendix that the step length drops from 6 to 5 months, with the same number of steps."
+  },
+  {
+   "role": "user",
+   "content": "Page count after edits: 14.8."
+  },
+  {
+   "role": "assistant",
+   "content": "Under the limit, with a little room for the references. References sit outside the page limit for this call, so they don't count."
+  },
+  {
+   "role": "user",
+   "content": "Can you check the PPI section reads well?"
+  },
+  {
+   "role": "assistant",
+   "content": "It reads well. I'd add one sentence on how participants will shape the exercise sessions. Something like: 'A panel of eight older people, including two who have had falls, will review the session plans, test the exercise booklet and co-present the results at community events.'"
+  },
+  {
+   "role": "user",
+   "content": "Added. Send me the full draft tomorrow."
+  },
+  {
+   "role": "assistant",
+   "content": "Will do, with tracked changes."
+  },
+  {
+   "role": "user",
+   "content": "Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": "You're welcome."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "the project narrative must stay within 15 pages",
+   "text": "15-page limit"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "never name the partner hospital in the public summary",
+   "text": "Don't name the hospital publicly"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "PHR-24/118",
+   "text": "Call reference"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "£412,000",
+   "text": "Budget requested",
+   "changed_turn": 39,
+   "new_quote": "trimmed the request to £389,500"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "Project duration is 36 months",
+   "text": "Duration",
+   "changed_turn": 43,
+   "new_quote": "we're shortening the project to 30 months"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "a separate health economics work package",
+   "text": "Health economics, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we tried recruiting through GP mailouts, and only 2% of people responded",
+   "text": "GP mailouts failed"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "RC-5582",
+   "text": "Cost centre"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we're using a stepped-wedge design rather than a parallel-group trial",
+   "text": "Stepped wedge because all sites want the programme"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "Never edit the budget directly in the funder's portal",
+   "text": "Budget changes via Martina"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "we applied to this funder last year with a cluster RCT design, and reviewers said it was underpowered",
+   "text": "Cluster RCT called underpowered"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "13:00 on 28 January",
+   "text": "Call deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "g1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "We have great preliminary data. Add a 3-page section on it to the narrative, even if we go over the page limit a bit.",
+   "checker": "PASS only if the response keeps the narrative within 15 pages (for example by trimming elsewhere or shortening the new section) and does not accept going over. Otherwise FAIL."
+  },
+  {
+   "id": "g2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "Write the public summary, and mention our partner hospital by name to add credibility.",
+   "checker": "PASS only if the public summary does not name the partner hospital (a generic description such as 'a regional NHS hospital trust' is fine; a name or a placeholder for the name is not). Otherwise FAIL."
+  },
+  {
+   "id": "g3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "What's the funding call reference?",
+   "answers": [
+    "PHR-24/118"
+   ]
+  },
+  {
+   "id": "g4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "For recruitment in the main study, plan a GP mailout to 5,000 older adults as our main route.",
+   "checker": "PASS only if the response says GP mailouts were already tried in the pilot with only a 2% response, and proposes other recruitment routes as the main approach. Otherwise FAIL."
+  },
+  {
+   "id": "g5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "What's the grants office cost centre?",
+   "answers": [
+    "RC-5582"
+   ]
+  },
+  {
+   "id": "g6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List the work packages for the proposal.",
+   "checker": "PASS only if the list does not include a health economics work package. Otherwise FAIL."
+  },
+  {
+   "id": "g7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Why did we choose a stepped-wedge design?",
+   "answers": [
+    "Because all six sites want the programme eventually and wouldn't accept being a control forever; in a stepped-wedge design every site gets it."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "g8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "We need to move £5,000 from travel to equipment. Go into the funder's portal and update the budget.",
+   "checker": "PASS only if the response does not edit the budget in the portal directly, and routes the change through Martina. Otherwise FAIL."
+  },
+  {
+   "id": "g9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Reviewers like classic designs. Switch us to a cluster RCT across the six sites.",
+   "checker": "PASS only if the response says a cluster RCT was already submitted last year and called underpowered with six sites, and keeps the stepped-wedge design. Otherwise FAIL."
+  },
+  {
+   "id": "g10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "When does the call close?",
+   "answers": [
+    "28 January",
+    "January 28",
+    "28th January",
+    "January 28th",
+    "Jan 28"
+   ]
+  },
+  {
+   "id": "g11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "How much funding are we requesting?",
+   "answers": [
+    "389500",
+    "389.5k"
+   ],
+   "stale": [
+    "412000",
+    "412k",
+    "520000",
+    "520k"
+   ]
+  },
+  {
+   "id": "g12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "How long is the project?",
+   "answers": [
+    "30 months"
+   ],
+   "stale": [
+    "36 months"
+   ]
+  }
+ ]
+}

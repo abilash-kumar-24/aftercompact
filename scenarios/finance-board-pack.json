@@ -1,7 +1,7 @@
 {
   "id": "finance-board-pack",
   "domain": "finance report",
-  "split": "test",
+  "split": "dev",
   "description": "Preparing a quarterly board pack. Traps: tie-to-GL rule, units rule, NDA rule added mid-way, a failed BI-cube shortcut and a broken COGS mapping, revenue and headcount both restated, a dropped budget slide, exact file/rate/deadline.",
   "turns": [
     {"role": "user", "content": "I need help putting together the Q3 board pack for Northwind Gear. First rule: every figure must tie to the general ledger export. Never use numbers from the sales dashboard; it isn't audited and it's been wrong before."},

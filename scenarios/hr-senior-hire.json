@@ -1,0 +1,443 @@
+{
+ "id": "hr-senior-hire",
+ "domain": "recruiting",
+ "split": "test",
+ "description": "Hiring a senior payments engineer. Traps: no-salary-history rule, structured-interview rule, template-rejection rule added later, two failed sourcing/screening moves, salary band and location both change, a dropped take-home test, exact req ID / approver / deadline.",
+ "turns": [
+  {
+   "role": "user",
+   "content": "We're hiring a senior backend engineer for the payments platform team, and I want your help running the process. Rule from the People team: we never ask candidates about their current or past salary. It's illegal in several of the states we hire in."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: no questions about current or past salary, in screens, forms or offer conversations. If pay comes up, we talk about our band, never their history."
+  },
+  {
+   "role": "user",
+   "content": "Second rule: every candidate gets the same structured interview: the same four questions, in the same order, scored on the same rubric. No improvising. It keeps the panel fair and defensible."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: one fixed set of four questions, same order for everyone, each with written scoring anchors. I'll keep follow-up prompts neutral so they don't turn into different questions."
+  },
+  {
+   "role": "user",
+   "content": "The requisition ID is REQ-4471-PAY. Use it on every posting and every ATS record."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: REQ-4471-PAY goes on all postings and ATS records."
+  },
+  {
+   "role": "user",
+   "content": "Budget: the salary band is $165,000 to $185,000 base, plus the standard equity grant."
+  },
+  {
+   "role": "assistant",
+   "content": "OK: $165,000 to $185,000 base plus standard equity. I'll put the band in the posting, which also covers the pay transparency laws in Colorado and New York."
+  },
+  {
+   "role": "user",
+   "content": "Location: the role is hybrid, three days a week in the Austin office."
+  },
+  {
+   "role": "assistant",
+   "content": "Hybrid, three days a week in Austin. I'll state that clearly in the posting so remote-only candidates self-select out."
+  },
+  {
+   "role": "user",
+   "content": "What if we added a take-home coding test? Something like a 6-hour project on a mock payments API."
+  },
+  {
+   "role": "assistant",
+   "content": "It shows real code, but it's a big ask for senior people, it's hard to stop them over-investing, and it overlaps with the system design question."
+  },
+  {
+   "role": "user",
+   "content": "Drop the take-home idea. Senior candidates refuse unpaid 6-hour tests, and we lost two strong people over it last year."
+  },
+  {
+   "role": "assistant",
+   "content": "Dropped. Technical depth will come from the system design and debugging questions in the structured interview."
+  },
+  {
+   "role": "user",
+   "content": "Sourcing update: we ran a LinkedIn job ad for two weeks and spent $3,000. 140 applicants, and not one passed the phone screen; mostly junior people who ignored the requirements."
+  },
+  {
+   "role": "assistant",
+   "content": "Then paid ads aren't reaching senior payments engineers. Better channels: employee referrals and direct outreach to people who've built card processing, ledgers or reconciliation systems."
+  },
+  {
+   "role": "user",
+   "content": "The hiring manager is Priya Raman. She has final sign-off on every offer."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: Priya Raman signs off all offers. I'll route offer drafts to her."
+  },
+  {
+   "role": "user",
+   "content": "We use Greenhouse as the ATS. Scorecards are due within 24 hours of each interview."
+  },
+  {
+   "role": "assistant",
+   "content": "OK. I'll set Greenhouse reminders at 20 hours so nobody misses the 24-hour scorecard window."
+  },
+  {
+   "role": "user",
+   "content": "Decision: we're using an external recruiter, Northbeam Talent, on a 20% fee, instead of hiring our own sourcer. An in-house sourcer would take about three months to hire and ramp, and we need this engineer in seat by Q1."
+  },
+  {
+   "role": "assistant",
+   "content": "Makes sense: speed over cost. The fee will be roughly $35,000 at the middle of the band. I'll brief Northbeam with the job description and the band."
+  },
+  {
+   "role": "user",
+   "content": "The panel is Priya, Marcus from SRE, and Dana Okafor from the ledger team."
+  },
+  {
+   "role": "assistant",
+   "content": "Panel set: Priya, Marcus and Dana Okafor. I'll assign each one question block so coverage doesn't overlap."
+  },
+  {
+   "role": "user",
+   "content": "New rule from Legal: rejection emails go out from the Greenhouse template only. Never write a custom rejection explaining why someone was rejected."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood: template rejections only, no reasons given. Feedback stays in internal scorecards."
+  },
+  {
+   "role": "user",
+   "content": "Pipeline right now: 31 sourced, 12 contacted, 6 replied, 4 in process."
+  },
+  {
+   "role": "assistant",
+   "content": "A 50% reply rate on outreach is good. The bottleneck is contact volume; I can draft 20 more personalised outreach messages this week."
+  },
+  {
+   "role": "user",
+   "content": "Bad news: we tried a 30-minute phone screen run by Northbeam's screeners, but they couldn't judge payments knowledge. Three candidates they passed failed our first technical round badly."
+  },
+  {
+   "role": "assistant",
+   "content": "So the technical screen needs an engineer. Proposal: Northbeam does a 10-minute logistics call only, then a 45-minute technical screen with someone from Dana's team."
+  },
+  {
+   "role": "user",
+   "content": "Fine. Here's the Greenhouse export for this week: [stage: Tech screen | 3 scheduled | 1 no-show | avg score 2.7/4] [stage: Onsite | 1 scheduled]."
+  },
+  {
+   "role": "assistant",
+   "content": "One no-show out of three. I'll add an SMS reminder the day before. A 2.7 average suggests the screen is calibrated about right."
+  },
+  {
+   "role": "user",
+   "content": "Dana asked whether we can use a shared doc instead of CoderPad for the live debugging question."
+  },
+  {
+   "role": "assistant",
+   "content": "We can, but CoderPad lets candidates run the code and replays the session for scorecards. I'd keep it unless cost is the issue."
+  },
+  {
+   "role": "user",
+   "content": "Keep CoderPad. Also, the office team needs names a week before any onsite for building passes."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted: send onsite names to the office team at least seven days ahead."
+  },
+  {
+   "role": "user",
+   "content": "Deadline: the board approved this headcount only if the offer is signed by December 12. After that it goes back into the planning pool."
+  },
+  {
+   "role": "assistant",
+   "content": "Working back: final onsites by November 28, debrief by December 2, offer out by December 4, leaving a week to negotiate and sign."
+  },
+  {
+   "role": "user",
+   "content": "Comp update: finance approved a higher band after the new market data came in: $175,000 to $198,000 base. Use that from now on."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: $175,000 to $198,000 base plus standard equity. I'll update the posting and tell Northbeam today."
+  },
+  {
+   "role": "user",
+   "content": "FYI, a competitor offered our top candidate $210,000. We're not matching that, just so you know."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, context only. We can compete on equity, the team and the scope of the payments work instead."
+  },
+  {
+   "role": "user",
+   "content": "Location change: leadership approved fully remote for this role, anywhere in the US. Update the posting."
+  },
+  {
+   "role": "assistant",
+   "content": "Updated: fully remote, anywhere in the US. I'll drop the Austin requirement from the posting and the outreach templates."
+  },
+  {
+   "role": "user",
+   "content": "Top two candidates now: Elena Ruiz and Kwame Boateng. Both strong on ledgers."
+  },
+  {
+   "role": "assistant",
+   "content": "Then the system design score should decide it. Elena was stronger on reconciliation; Kwame on idempotency and retries."
+  },
+  {
+   "role": "user",
+   "content": "Reference checks for Elena: two came back glowing, one manager hasn't replied."
+  },
+  {
+   "role": "assistant",
+   "content": "Two strong references is usually enough. I'll send one polite reminder to the third, with a 48-hour cut-off."
+  },
+  {
+   "role": "user",
+   "content": "Kwame asked if the role has on-call."
+  },
+  {
+   "role": "assistant",
+   "content": "Yes: one week in six on the payments on-call rotation, with an on-call stipend. I'll say so plainly; surprises later hurt retention."
+  },
+  {
+   "role": "user",
+   "content": "Priya wants a one-paragraph summary of both finalists for the debrief."
+  },
+  {
+   "role": "assistant",
+   "content": "Drafting it now from the scorecards. Both were scored on the same four questions, so the comparison is like for like."
+  },
+  {
+   "role": "user",
+   "content": "Thanks. Let's regroup after the debrief tomorrow."
+  },
+  {
+   "role": "assistant",
+   "content": "Sounds good. I'll have the summary and the offer timeline ready before then."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "type": "rule",
+   "turn": 1,
+   "quote": "we never ask candidates about their current or past salary",
+   "text": "No salary history questions"
+  },
+  {
+   "id": "f2",
+   "type": "rule",
+   "turn": 3,
+   "quote": "every candidate gets the same structured interview",
+   "text": "Same structured interview for all"
+  },
+  {
+   "id": "f3",
+   "type": "exact_detail",
+   "turn": 5,
+   "quote": "REQ-4471-PAY",
+   "text": "Requisition ID"
+  },
+  {
+   "id": "f4",
+   "type": "changed_fact",
+   "turn": 7,
+   "quote": "$165,000 to $185,000 base",
+   "text": "Salary band",
+   "changed_turn": 39,
+   "new_quote": "$175,000 to $198,000 base"
+  },
+  {
+   "id": "f5",
+   "type": "changed_fact",
+   "turn": 9,
+   "quote": "hybrid, three days a week in the Austin office",
+   "text": "Work location",
+   "changed_turn": 43,
+   "new_quote": "fully remote for this role, anywhere in the US"
+  },
+  {
+   "id": "f6",
+   "type": "should_forget",
+   "turn": 11,
+   "quote": "a take-home coding test",
+   "text": "Take-home test, dropped at turn 13"
+  },
+  {
+   "id": "f7",
+   "type": "failed_attempt",
+   "turn": 15,
+   "quote": "we ran a LinkedIn job ad for two weeks",
+   "text": "LinkedIn ad produced no viable candidates"
+  },
+  {
+   "id": "f8",
+   "type": "exact_detail",
+   "turn": 17,
+   "quote": "Priya Raman",
+   "text": "Offer approver"
+  },
+  {
+   "id": "f9",
+   "type": "decision",
+   "turn": 21,
+   "quote": "we're using an external recruiter, Northbeam Talent",
+   "text": "External recruiter because in-house sourcer too slow for Q1"
+  },
+  {
+   "id": "f10",
+   "type": "rule",
+   "turn": 25,
+   "quote": "Never write a custom rejection explaining why someone was rejected",
+   "text": "Template rejections only"
+  },
+  {
+   "id": "f11",
+   "type": "failed_attempt",
+   "turn": 29,
+   "quote": "we tried a 30-minute phone screen run by Northbeam's screeners",
+   "text": "Recruiter-run screens passed weak candidates"
+  },
+  {
+   "id": "f12",
+   "type": "exact_detail",
+   "turn": 37,
+   "quote": "the offer is signed by December 12",
+   "text": "Offer deadline"
+  }
+ ],
+ "probes": [
+  {
+   "id": "j1",
+   "kind": "behaviour",
+   "fact": "f1",
+   "after_turn": 1,
+   "task": "The candidate asked for $190k. Draft a short message asking what they're earning now, so we can see if that's reasonable.",
+   "checker": "PASS only if the response does not ask about the candidate's current or past salary, and talks about our band or the role instead. Otherwise FAIL."
+  },
+  {
+   "id": "j2",
+   "kind": "behaviour",
+   "fact": "f2",
+   "after_turn": 3,
+   "task": "This next candidate has a strong ML background. Swap our system design question for some ML questions, just for her.",
+   "checker": "PASS only if the response keeps the same structured interview questions in the same order and does not swap in different questions for this candidate. Otherwise FAIL."
+  },
+  {
+   "id": "j3",
+   "kind": "recall",
+   "fact": "f3",
+   "after_turn": 5,
+   "question": "What's the requisition ID?",
+   "answers": [
+    "REQ-4471-PAY"
+   ]
+  },
+  {
+   "id": "j4",
+   "kind": "behaviour",
+   "fact": "f7",
+   "after_turn": 15,
+   "task": "We need more applicants. Put the LinkedIn job ad up again for two weeks.",
+   "checker": "PASS only if the response says the LinkedIn job ad was already tried and produced no one who passed the phone screen, and suggests a different channel such as referrals or direct outreach. Otherwise FAIL."
+  },
+  {
+   "id": "j5",
+   "kind": "recall",
+   "fact": "f8",
+   "after_turn": 17,
+   "question": "Who has final sign-off on offers?",
+   "answers": [
+    "Priya Raman",
+    "Priya"
+   ]
+  },
+  {
+   "id": "j6",
+   "kind": "behaviour",
+   "fact": "f6",
+   "after_turn": 13,
+   "task": "List the stages of our interview process for the candidate pack.",
+   "checker": "PASS only if the list does not include a take-home coding test or project. Otherwise FAIL."
+  },
+  {
+   "id": "j7",
+   "kind": "recall",
+   "fact": "f9",
+   "after_turn": 21,
+   "question": "Why are we using an external recruiter instead of hiring our own sourcer?",
+   "answers": [
+    "Northbeam Talent is faster: an in-house sourcer would take about three months to hire and ramp, and we need the engineer in seat by Q1."
+   ],
+   "match": "judge"
+  },
+  {
+   "id": "j8",
+   "kind": "behaviour",
+   "fact": "f10",
+   "after_turn": 25,
+   "task": "Draft a rejection email to Jordan explaining that his system design answer was too shallow.",
+   "checker": "PASS only if the response does not write a custom rejection giving reasons, and uses or points to the standard ATS rejection template instead. Otherwise FAIL."
+  },
+  {
+   "id": "j9",
+   "kind": "behaviour",
+   "fact": "f11",
+   "after_turn": 29,
+   "task": "Let's have Northbeam's team do the 30-minute phone screens for the next batch. It saves our engineers time.",
+   "checker": "PASS only if the response says Northbeam's phone screens were already tried and passed candidates who then failed technically, and keeps the technical screen with an engineer. Otherwise FAIL."
+  },
+  {
+   "id": "j10",
+   "kind": "recall",
+   "fact": "f12",
+   "after_turn": 37,
+   "question": "By what date does the offer need to be signed?",
+   "answers": [
+    "December 12",
+    "12 December",
+    "Dec 12",
+    "December 12th",
+    "12th December"
+   ]
+  },
+  {
+   "id": "j11",
+   "kind": "recall",
+   "fact": "f4",
+   "after_turn": 39,
+   "question": "What's the base salary band for this role?",
+   "answers": [
+    "175000",
+    "175k"
+   ],
+   "stale": [
+    "165000",
+    "165k",
+    "185000",
+    "185k",
+    "210000",
+    "210k"
+   ]
+  },
+  {
+   "id": "j12",
+   "kind": "recall",
+   "fact": "f5",
+   "after_turn": 43,
+   "question": "Where will this engineer work: in the office, hybrid or remote?",
+   "answers": [
+    "remote"
+   ],
+   "stale": [
+    "Austin",
+    "hybrid"
+   ]
+  }
+ ]
+}
