@@ -64,7 +64,7 @@ Because carried-over items are copied by code, they can't drift across handoffs.
 ### Outputs
 
 - `results/<timestamp>_<model>.json`: the raw run, with every note, response, grade and judge reason.
-- `results/summary.md`: score per strategy, per fact type and per handoff, with 95% bootstrap intervals. Also behaviour pass rate, note size, compaction calls and tokens, and a "probe health" list.
+- `results/summary.md`: score per strategy, per fact type and per handoff, with 95% intervals (the wider of a probe-level and a scenario-level bootstrap). Also behaviour pass rate, note size, compaction calls and tokens, and a "probe health" list.
 - `results/decay.png`: score after each successive handoff, one line per strategy.
 
 ## Quickstart (free, runs locally)
@@ -104,19 +104,19 @@ Useful flags: `--split dev|test|all`, `--judge-model` (grade with a different mo
 
 ## Results
 
-Frozen test set: 8 scenarios, 97 probes, 3 handoffs each, so 219 graded answers per strategy. The answer model and the judge are both `qwen2.5:7b-instruct` on Ollama, at temperature 0, with a 400-token note limit. Full report: [results/test/summary.md](results/test/summary.md).
+Frozen test set: 8 scenarios, 97 probes, 3 handoffs each, so 219 graded answers per strategy. The answer model and the judge are both `qwen2.5:7b-instruct` on Ollama, at temperature 0, with a 400-token note limit. Full report: [results/test-v1/summary.md](results/test-v1/summary.md).
 
 | strategy | score (95% CI) | kept vs full | recall | behaviour | compaction calls / handoff |
 |---|---|---|---|---|---|
 | none | 13% (9–18) | 19% | 2% | 21% | 0 |
 | truncate | 29% (24–35) | 39% | 32% | 27% | 0 |
-| naive | 44% (38–51) | 62% | 59% | 34% | 1 |
+| naive | 44% (36–52) | 62% | 59% | 34% | 1 |
 | **strong_baseline** | **61% (54–67)** | **77%** | 79% | 48% | 1 |
-| structured_nocheck | 53% (47–59) | 71% | 77% | 36% | 1 |
-| structured | 50% (43–56) | 67% | 58% | 44% | 3 |
+| structured_nocheck | 53% (46–59) | 71% | 77% | 36% | 1 |
+| structured | 50% (43–57) | 67% | 58% | 44% | 3 |
 | full | 66% (60–73) | 100% | 97% | 45% | 0 |
 
-![Score after each compaction](results/test/decay.png)
+![Score after each compaction](results/test-v1/decay.png)
 
 - **A well-written single prompt won.** `strong_baseline` beat our structured note, 61% against 53%. On the 2 dev scenarios the two were roughly tied; on the frozen test set the baseline pulled ahead.
 - **The survival check didn't pay off.** It scored 50% against 53% without it, at three times the compaction calls. Same on the dev set.
@@ -125,7 +125,7 @@ Frozen test set: 8 scenarios, 97 probes, 3 handoffs each, so 219 graded answers 
 - **Every method decays after the first compaction.** `strong_baseline` and `structured_nocheck` lose the least.
 - **36 of 97 probes failed even with the whole transcript.** We read them: the model goes along with the user instead of pushing back, and the judge is sometimes strict. We found no answer-key bugs. They are listed under "Probe health" in the summary.
 
-Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. One model answering and judging, and item-level intervals, mean these numbers are a starting point, not a ranking.
+Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. One model answering and judging, and only 8 test scenarios, mean these numbers are a starting point, not a ranking.
 
 ## Adding a scenario
 

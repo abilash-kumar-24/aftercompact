@@ -20,13 +20,23 @@ def rate(rows):
 
 
 def ci95(rows, n=1000):
-    # ponytail: item-level bootstrap; items share scenarios, so this is optimistic.
-    # Switch to a cluster bootstrap by scenario once there are enough scenarios.
+    """Conservative 95% CI: the union of a probe-level and a scenario-level bootstrap.
+    Probes in one scenario share a transcript and note, so probe-level alone is overconfident
+    when scenarios differ; scenario-level alone degenerates with few scenarios. Report the wider."""
     if not rows:
         return None, None
-    xs, rng = [r["pass"] for r in rows], random.Random(0)
-    means = sorted(sum(rng.choices(xs, k=len(xs))) / len(xs) for _ in range(n))
-    return means[int(0.025 * n)], means[int(0.975 * n) - 1]
+    by_scn = {}
+    for r in rows:
+        by_scn.setdefault(r["scenario"], []).append(r["pass"])
+    groups, xs, rng = list(by_scn.values()), [r["pass"] for r in rows], random.Random(0)
+    item, clus = [], []
+    for _ in range(n):
+        item.append(sum(rng.choices(xs, k=len(xs))) / len(xs))
+        pick = rng.choices(groups, k=len(groups))
+        clus.append(sum(map(sum, pick)) / sum(map(len, pick)))
+    item.sort(), clus.sort()
+    lo, hi = int(0.025 * n), int(0.975 * n) - 1
+    return min(item[lo], clus[lo]), max(item[hi], clus[hi])
 
 
 def pct(x):
@@ -52,6 +62,7 @@ def summarize(res):
            f"Model `{meta['model']}` · judge `{meta['judge_model']}` · note budget {meta['budget']} tokens · "
            f"{len(meta['scenarios'])} scenario(s) · {nh} handoff(s){' · SAMPLE run' if meta['sample'] else ''} · {meta['started']}",
            "", "`none` (no memory) and `full` (whole transcript, no budget) are floor and ceiling, not contenders.",
+           "**95% CI**: the wider of a probe-level and a scenario-level bootstrap, so it covers both probe noise and scenario-to-scenario spread.",
            "**kept vs full**: pass rate on only the probes that `full` passed at the same handoff. "
            "It separates what the note lost from what the model can't do even with perfect memory.",
            "", "## Overall", "",

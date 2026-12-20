@@ -1,4 +1,4 @@
-from . import baselines, structured
+from . import baselines, guarded, structured
 
 # Report order. none/full are floor/ceiling reference points, not contenders.
 STRATEGIES = {
@@ -8,5 +8,6 @@ STRATEGIES = {
     "strong_baseline": baselines.strong_baseline,
     "structured_nocheck": structured.compact_nocheck,
     "structured": structured.compact,
+    "guarded": guarded.compact,
     "full": baselines.full,
 }

@@ -23,7 +23,7 @@ usage = Counter()
 # Tests can swap the fake's behaviour: fn(messages, tag, json_mode) -> str
 fake_responder = None
 
-_client = None
+_clients = {}  # one per endpoint: the judge may run elsewhere (AFTERCOMPACT_JUDGE_BASE_URL)
 
 
 def est_tokens(text):
@@ -32,8 +32,10 @@ def est_tokens(text):
     return (len(text) + 3) // 4
 
 
-def base_url():
-    return os.getenv("OPENAI_BASE_URL") or DEFAULT_BASE_URL
+def base_url(judge=False):
+    """Answer model endpoint, or the judge's (defaults to the same). Keeping the judge on local
+    Ollama while the answer model is hosted holds the grader fixed across model comparisons."""
+    return (judge and os.getenv("AFTERCOMPACT_JUDGE_BASE_URL")) or os.getenv("OPENAI_BASE_URL") or DEFAULT_BASE_URL
 
 
 def complete(model, messages, *, tag, max_tokens=1024, json_mode=False):
@@ -44,7 +46,7 @@ def complete(model, messages, *, tag, max_tokens=1024, json_mode=False):
                "out_tokens": est_tokens(text), "cached": False}
     else:
         req = {"model": model, "messages": messages, "max_tokens": max_tokens,
-               "temperature": 0, "json": json_mode, "base_url": base_url()}
+               "temperature": 0, "json": json_mode, "base_url": base_url(tag == "judge")}
         key = hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()
         path = Path(os.getenv("AFTERCOMPACT_CACHE", ".cache")) / f"{key}.json"
         if path.exists():
@@ -62,19 +64,26 @@ def complete(model, messages, *, tag, max_tokens=1024, json_mode=False):
 
 
 def _call_api(req):
-    global _client
-    if _client is None:
+    client = _clients.get(req["base_url"])
+    if client is None:
         from openai import OpenAI
-        # max_retries covers 429s on free tiers with the SDK's own backoff.
-        _client = OpenAI(base_url=req["base_url"], api_key=os.getenv("OPENAI_API_KEY") or "unused",
-                         max_retries=4, timeout=900)
+        # max_retries covers per-minute 429s on free tiers with the SDK's own backoff. A spent daily
+        # quota still raises: rerun after the reset and the on-disk cache resumes where it stopped.
+        local = req["base_url"].startswith("http://localhost")
+        client = _clients[req["base_url"]] = OpenAI(
+            base_url=req["base_url"], api_key="ollama" if local else os.getenv("OPENAI_API_KEY") or "unused",
+            max_retries=8, timeout=900)
     from openai import InternalServerError
     kwargs = {"model": req["model"], "messages": req["messages"],
               "max_tokens": req["max_tokens"], "temperature": 0}
     if req["json"]:
         kwargs["response_format"] = {"type": "json_object"}
+    if "openrouter.ai" in req["base_url"]:
+        # Reasoning models otherwise spend max_tokens thinking and return no content; off also
+        # matches the non-reasoning qwen baseline.
+        kwargs["extra_body"] = {"reasoning": {"enabled": False}}
     try:
-        r = _client.chat.completions.create(**kwargs)
+        r = client.chat.completions.create(**kwargs)
     except InternalServerError as e:
         # e.g. Ollama aborting a repetition loop ("token repeat limit reached"). At temperature 0
         # a retry loops again, so record an empty answer (graded as a fail) instead of crashing.

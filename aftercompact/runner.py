@@ -63,7 +63,8 @@ def run_scenario(scn, strategy, model, budget, sample=False, log=print):
 
 def run(scenarios, strategies, model, judge_model, budget, sample=False, log=print):
     results = {"meta": {
-        "model": model, "judge_model": judge_model, "base_url": models.base_url(), "budget": budget,
+        "model": model, "judge_model": judge_model, "base_url": models.base_url(),
+        "judge_base_url": models.base_url(judge=True), "budget": budget,
         "sample": sample, "strategies": strategies, "scenarios": [s["id"] for s in scenarios],
         "splits": sorted({s.get("split", "dev") for s in scenarios}),
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),

@@ -3,6 +3,7 @@
 Model `qwen2.5:7b-instruct` · judge `qwen2.5:7b-instruct` · note budget 400 tokens · 8 scenario(s) · 3 handoff(s) · 2026-11-21T20:23:53+00:00
 
 `none` (no memory) and `full` (whole transcript, no budget) are floor and ceiling, not contenders.
+**95% CI**: the wider of a probe-level and a scenario-level bootstrap, so it covers both probe noise and scenario-to-scenario spread.
 **kept vs full**: pass rate on only the probes that `full` passed at the same handoff. It separates what the note lost from what the model can't do even with perfect memory.
 
 ## Overall
@@ -11,10 +12,10 @@ Model `qwen2.5:7b-instruct` · judge `qwen2.5:7b-instruct` · note budget 400 to
 |---|---|---|---|---|---|---|---|---|---|
 | none | 13% | 9%–18% | 19% (145) | 2% | 21% | 219 | 0 | 0.0 | 0 |
 | truncate | 29% | 24%–35% | 39% (145) | 32% | 27% | 219 | 373 | 0.0 | 0 |
-| naive | 44% | 38%–51% | 62% (145) | 59% | 34% | 219 | 368 | 1.0 | 1290 |
+| naive | 44% | 36%–52% | 62% (145) | 59% | 34% | 219 | 368 | 1.0 | 1290 |
 | strong_baseline | 61% | 54%–67% | 77% (145) | 79% | 48% | 219 | 352 | 1.0 | 1627 |
-| structured_nocheck | 53% | 47%–59% | 71% (145) | 77% | 36% | 219 | 309 | 1.0 | 1654 |
-| structured | 50% | 43%–56% | 67% (145) | 58% | 44% | 219 | 354 | 3.0 | 4752 |
+| structured_nocheck | 53% | 46%–59% | 71% (145) | 77% | 36% | 219 | 309 | 1.0 | 1654 |
+| structured | 50% | 43%–57% | 67% (145) | 58% | 44% | 219 | 354 | 3.0 | 4752 |
 | full | 66% | 60%–73% | 100% (145) | 97% | 45% | 219 | 1244 | 0.0 | 0 |
 
 ## By fact type

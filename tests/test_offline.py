@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from aftercompact import grader, models, report, runner, scenarios
-from aftercompact.strategies import STRATEGIES, baselines, structured
+from aftercompact.strategies import STRATEGIES, baselines, guarded, structured
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -183,6 +183,36 @@ class TestStrategies(unittest.TestCase):
         self.assertIn("LOST THESE ITEMS", seen[2][1])
         self.assertIn("ERR_BIND_98", note)
         self.assertIn("restart nginx - failed", note)  # retry patches, never drops the first attempt
+
+    def test_guarded_ledger_persists_and_backfills_only_what_the_summary_lost(self):
+        replies = {
+            "ledger": ['{"rules": ["never deploy on Fridays"], "failed": [{"tried": "restarting nginx", "why": "ERR_BIND_98"}]}',
+                       '{"rules": ["never deploy on Fridays"], "failed": []}'],
+            "compact": ["Rules: never deploy on Fridays. Server web-01:8080.", "Server web-02:9090 (web-01:8080 outdated)."]}
+        with mock.patch.object(models, "fake_responder", scripted(replies)):
+            note1, st = guarded.compact("fake", None, TINY["turns"][:4], TINY["turns"][:4], 300)
+            note2, st = guarded.compact("fake", st, TINY["turns"][4:], TINY["turns"], 300)
+        self.assertEqual(len(st["ledger"]), 2)  # deduped across handoffs
+        self.assertNotIn("RULE:", note1)  # summary already covers the rule: no backfill
+        self.assertIn("DON'T RETRY: restarting nginx (it failed: ERR_BIND_98)", note1)
+        self.assertIn("RULE: never deploy on Fridays", note2)  # summary dropped it: backfilled
+        self.assertTrue(note2.endswith("Server web-02:9090 (web-01:8080 outdated)."))
+
+    def test_ci_resamples_scenarios_not_probes(self):
+        rows = [{"scenario": "a", "pass": True}] * 50 + [{"scenario": "b", "pass": False}] * 50
+        lo, hi = report.ci95(rows)
+        self.assertEqual((lo, hi), (0.0, 1.0))  # two scenarios that disagree: the honest CI spans everything
+        lo, hi = report.ci95([{"scenario": "a", "pass": i % 2 == 0} for i in range(40)])
+        self.assertTrue(lo < 0.5 < hi)  # one scenario: still a real interval from probe noise
+
+    def test_judge_can_use_its_own_endpoint(self):
+        env = {"OPENAI_BASE_URL": "https://hosted.example/v1", "AFTERCOMPACT_JUDGE_BASE_URL": "http://localhost:11434/v1"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(models.base_url(), "https://hosted.example/v1")
+            self.assertEqual(models.base_url(judge=True), "http://localhost:11434/v1")
+        with mock.patch.dict(os.environ, {"OPENAI_BASE_URL": "https://hosted.example/v1"}):
+            os.environ.pop("AFTERCOMPACT_JUDGE_BASE_URL", None)
+            self.assertEqual(models.base_url(judge=True), "https://hosted.example/v1")  # defaults to answer model's
 
     def test_nocheck_makes_one_call(self):
         before = models.usage["delta.calls"] + models.usage["quiz.calls"]
