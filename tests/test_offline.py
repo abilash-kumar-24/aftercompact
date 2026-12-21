@@ -214,6 +214,13 @@ class TestStrategies(unittest.TestCase):
             os.environ.pop("AFTERCOMPACT_JUDGE_BASE_URL", None)
             self.assertEqual(models.base_url(judge=True), "https://hosted.example/v1")  # defaults to answer model's
 
+    def test_guarded_v2_drops_keyword_echo_rules(self):
+        replies = {"ledger": ['{"rules": ["never", "must", "never deploy on Fridays"], "failed": [{"tried": "pgloader", "why": "zero dates"}]}'],
+                   "compact": ["Server web-01:8080."]}
+        with mock.patch.object(models, "fake_responder", scripted(replies)):
+            note, st = guarded.compact_v2("fake", None, TINY["turns"][:4], TINY["turns"][:4], 300)
+        self.assertEqual(st["ledger"], ["RULE: never deploy on Fridays", "DON'T RETRY: pgloader (it failed: zero dates)"])
+
     def test_nocheck_makes_one_call(self):
         before = models.usage["delta.calls"] + models.usage["quiz.calls"]
         structured.compact_nocheck("fake", None, TINY["turns"], TINY["turns"], 300)

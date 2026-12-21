@@ -9,5 +9,6 @@ STRATEGIES = {
     "structured_nocheck": structured.compact_nocheck,
     "structured": structured.compact,
     "guarded": guarded.compact,
+    "guarded_v2": guarded.compact_v2,
     "full": baselines.full,
 }

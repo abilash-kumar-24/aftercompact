@@ -114,7 +114,7 @@ def chart(res, path):
         if all(y is None for y in ys):
             continue
         dashed = s in ("none", "full")  # reference points, not contenders
-        ax.plot(xs, [None if y is None else 100 * y for y in ys], color=COLORS[i], marker=MARKERS[i],
+        ax.plot(xs, [None if y is None else 100 * y for y in ys], color=COLORS[i % len(COLORS)], marker=MARKERS[i % len(MARKERS)],
                 markersize=8, linewidth=2, linestyle="--" if dashed else "-", label=s,
                 markeredgecolor=surface, markeredgewidth=1.5)
     ax.set_xticks(xs, [f"handoff {h}" for h in xs])
