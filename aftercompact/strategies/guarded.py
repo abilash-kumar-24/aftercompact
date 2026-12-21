@@ -40,11 +40,16 @@ def covered(item, text):
     return bool(w) and sum(x in t for x in w) / len(w) >= 0.6
 
 
-def _items(d, min_rule_words=0):
+def _items(d, min_rule_words=0, why_words=0):
     rules = [f"RULE: {r.strip()}" for r in d.get("rules") or []
              if isinstance(r, str) and r.strip() and len(_words(r)) >= min_rule_words]
-    failed = [f"DON'T RETRY: {f['tried'].strip()} (it failed: {str(f.get('why') or '').strip() or 'see summary'})"
-              for f in d.get("failed") or [] if isinstance(f, dict) and isinstance(f.get("tried"), str) and f["tried"].strip()]
+    ok = [f for f in d.get("failed") or [] if isinstance(f, dict) and isinstance(f.get("tried"), str) and f["tried"].strip()]
+    if why_words:  # short form: "DON'T RETRY: X - first few words of why"
+        failed = [f"DON'T RETRY: {f['tried'].strip()} - {' '.join(str(f.get('why') or '').split()[:why_words]) or 'failed'}"
+                  for f in ok]
+    else:
+        failed = [f"DON'T RETRY: {f['tried'].strip()} (it failed: {str(f.get('why') or '').strip() or 'see summary'})"
+                  for f in ok]
     return rules + failed
 
 
@@ -52,12 +57,12 @@ def _block(items):
     return "\n".join([HEADING] + [f"- {x}" for x in items]) if items else ""
 
 
-def compact(model, state, new_turns, turns_so_far, budget, min_rule_words=0):
+def compact(model, state, new_turns, turns_so_far, budget, min_rule_words=0, why_words=0):
     st = state or {"ledger": [], "summary": "", "shown": []}
     r = complete(model, [{"role": "system", "content": LEDGER}, {"role": "user", "content": render(new_turns)}],
                  tag="ledger", max_tokens=600, json_mode=True)
     ledger, have = list(st["ledger"]), {norm(x) for x in st["ledger"]}
-    for x in _items(parse_json(r["text"]), min_rule_words):
+    for x in _items(parse_json(r["text"]), min_rule_words, why_words):
         if norm(x) not in have:
             ledger.append(x)
             have.add(norm(x))
@@ -83,3 +88,8 @@ def compact_v2(model, state, new_turns, turns_so_far, budget):
     ("RULE: never", "RULE: must"); they're never "covered", so they sat in half its notes for good
     and pushed exact values out. A rule needs at least 2 content words."""
     return compact(model, state, new_turns, turns_so_far, budget, min_rule_words=2)
+
+
+def compact_v3(model, state, new_turns, turns_so_far, budget):
+    """guarded_v2 with a smaller block: "why it failed" was 41% of it, so keep its first 6 words."""
+    return compact(model, state, new_turns, turns_so_far, budget, min_rule_words=2, why_words=6)

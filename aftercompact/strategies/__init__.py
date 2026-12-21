@@ -10,5 +10,6 @@ STRATEGIES = {
     "structured": structured.compact,
     "guarded": guarded.compact,
     "guarded_v2": guarded.compact_v2,
+    "guarded_v3": guarded.compact_v3,
     "full": baselines.full,
 }

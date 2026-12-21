@@ -221,6 +221,13 @@ class TestStrategies(unittest.TestCase):
             note, st = guarded.compact_v2("fake", None, TINY["turns"][:4], TINY["turns"][:4], 300)
         self.assertEqual(st["ledger"], ["RULE: never deploy on Fridays", "DON'T RETRY: pgloader (it failed: zero dates)"])
 
+    def test_guarded_v3_keeps_only_first_words_of_why(self):
+        replies = {"ledger": ['{"rules": [], "failed": [{"tried": "pgloader", "why": "choked on zero dates in created_at and aborted after 1.2M rows"}]}'],
+                   "compact": ["Server web-01:8080."]}
+        with mock.patch.object(models, "fake_responder", scripted(replies)):
+            note, st = guarded.compact_v3("fake", None, TINY["turns"][:4], TINY["turns"][:4], 300)
+        self.assertEqual(st["ledger"], ["DON'T RETRY: pgloader - choked on zero dates in created_at"])
+
     def test_nocheck_makes_one_call(self):
         before = models.usage["delta.calls"] + models.usage["quiz.calls"]
         structured.compact_nocheck("fake", None, TINY["turns"], TINY["turns"], 300)
