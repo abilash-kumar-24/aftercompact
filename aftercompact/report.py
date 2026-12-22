@@ -39,6 +39,22 @@ def ci95(rows, n=1000):
     return min(item[lo], clus[lo]), max(item[hi], clus[hi])
 
 
+def sign_p(wins, losses):
+    """Exact two-sided sign test on discordant pairs (ties dropped)."""
+    from math import comb
+    n, k = wins + losses, min(wins, losses)
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+
+
+def paired(a_rows, b_rows):
+    """(a-only passes, b-only passes, p) over probes both strategies answered."""
+    key = lambda p: (p["scenario"], p["probe"], p["handoff"])
+    b = {key(p): p["pass"] for p in b_rows}
+    both = [(p["pass"], b[key(p)]) for p in a_rows if key(p) in b]
+    w, l = sum(x and not y for x, y in both), sum(y and not x for x, y in both)
+    return w, l, sign_p(w, l)
+
+
 def pct(x):
     return "–" if x is None else f"{100 * x:.0f}%"
 
@@ -76,6 +92,20 @@ def summarize(res):
         out.append(f"| {s} | {pct(rate(rows))} | {pct(lo)}–{pct(hi)} | {kept} | {pct(rate(by(s, kind='recall')))} | "
                    f"{pct(rate(by(s, kind='behaviour')))} | {len(rows)} | {mean([h['note_tokens'] for h in hs]):.0f} | "
                    f"{mean([h['calls'] for h in hs]):.1f} | {mean([h['tokens_in'] + h['tokens_out'] for h in hs]):.0f} |")
+
+    if "strong_baseline" in strats:
+        base = "strong_baseline"
+        out += ["", f"## Paired vs `{base}`", "",
+                f"Same probes, same handoff. **+** = passes only with the strategy, **−** = passes only with `{base}`; "
+                "p is an exact two-sided sign test on those pairs (not corrected for multiple comparisons).", "",
+                "| strategy | all (+/−, p) | recall | behaviour |", "|---|---|---|---|"]
+        for s in strats:
+            if s != base:
+                cells = []
+                for kw in ({}, {"kind": "recall"}, {"kind": "behaviour"}):
+                    w, l, pv = paired(by(s, **kw), by(base, **kw))
+                    cells.append(f"+{w} / −{l}, p={pv:.3f}")
+                out.append(f"| {s} | " + " | ".join(cells) + " |")
 
     out += ["", "## By fact type", "", "Pass rate (n probes), all handoffs pooled.", "",
             "| strategy | " + " | ".join(types) + " |", "|---" * (len(types) + 1) + "|"]

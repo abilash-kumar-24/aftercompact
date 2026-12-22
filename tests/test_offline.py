@@ -205,6 +205,14 @@ class TestStrategies(unittest.TestCase):
         lo, hi = report.ci95([{"scenario": "a", "pass": i % 2 == 0} for i in range(40)])
         self.assertTrue(lo < 0.5 < hi)  # one scenario: still a real interval from probe noise
 
+    def test_paired_sign_test(self):
+        a = [{"scenario": "s", "probe": f"q{i}", "handoff": 1, "pass": i < 8} for i in range(10)]
+        b = [{"scenario": "s", "probe": f"q{i}", "handoff": 1, "pass": i >= 6} for i in range(10)]
+        w, l, pv = report.paired(a, b)
+        self.assertEqual((w, l), (6, 2))  # q0-q5 only a, q8-q9 only b, q6-q7 ties dropped
+        self.assertAlmostEqual(pv, 0.2890625)  # 2 * P(X<=2), X ~ Bin(8, 0.5)
+        self.assertEqual(report.sign_p(0, 0), 1.0)
+
     def test_judge_can_use_its_own_endpoint(self):
         env = {"OPENAI_BASE_URL": "https://hosted.example/v1", "AFTERCOMPACT_JUDGE_BASE_URL": "http://localhost:11434/v1"}
         with mock.patch.dict(os.environ, env):
