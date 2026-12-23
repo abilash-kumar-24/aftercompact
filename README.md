@@ -6,8 +6,9 @@ AfterCompact tests what an assistant *does* after its conversation has been comp
 
 **What we found so far** (frozen test set, two free 7–8B local models; details in [Results](#results)):
 
-- **Whether memory loss hurts behaviour depends on the model.** With llama 3.1 8B, the whole transcript beats the best 400-token note by TBD points overall and TBD on behaviour. With qwen2.5 7B, the whole transcript barely helps behaviour: the model breaks rules and repeats failed fixes even when it remembers them. Test a compaction method on the model you'll actually run.
-- **At a fixed note size, you trade recall against behaviour.** Our `guarded` note keeps rules and failed attempts in a ledger that code never rewrites. On llama it TBD behaviour and "don't retry what already failed", and TBD recall of exact values, because the ledger takes space. A single well-written prompt (`strong_baseline`) is the best all-rounder.
+- **A 400-token note mostly costs recall, not behaviour.** With llama 3.1 8B, the whole transcript beats the best single-prompt note 79% to 69% (paired sign test p=0.002). All of that clear gap is recall (99% against 81%), and the largest part is decisions and their reasons (94% against 25%). On behaviour the gap is 65% against 61%, which is within noise. qwen2.5 7B: TBD.
+- **Our `guarded` note ties a single well-written prompt.** It keeps rules and failed attempts in a ledger that code never rewrites. On llama it scores 71% against 69% for `strong_baseline` (p=0.51), with behaviour up (68% against 61%, p=0.14) and recall down (76% against 81%, p=0.29). Neither difference is significant, and it costs a second model call per compaction. Start with the prompt.
+- **Our dev-set findings shrank on the frozen test set.** On dev, `guarded` won behaviour (p=0.016) and lost recall (p=0.002). The direction held on test, the significance didn't. That is why the test set is frozen.
 
 ## The problem
 
@@ -125,13 +126,13 @@ Frozen test set: 8 scenarios, 96 probes, 3 handoffs each. Answer models `llama3.
 
 | strategy | score (95% CI) | kept vs full | recall | behaviour | failed attempts | compaction calls / handoff |
 |---|---|---|---|---|---|---|
-| none | TBD | TBD | TBD | TBD | TBD | 0 |
-| truncate | TBD | TBD | TBD | TBD | TBD | 0 |
-| naive | TBD | TBD | TBD | TBD | TBD | 1 |
-| strong_baseline | TBD | TBD | TBD | TBD | TBD | 1 |
-| structured_nocheck | TBD | TBD | TBD | TBD | TBD | 1 |
-| guarded | TBD | TBD | TBD | TBD | TBD | 2 |
-| full | TBD | 100% | TBD | TBD | TBD | 0 |
+| none | 18% (12–23) | 21% | 1% | 30% | 0% | 0 |
+| truncate | 38% (31–46) | 45% | 43% | 35% | 12% | 0 |
+| naive | 52% (44–61) | 62% | 59% | 48% | 15% | 1 |
+| strong_baseline | 69% (62–75) | 81% | 81% | 61% | 40% | 1 |
+| structured_nocheck | 63% (57–69) | 75% | 78% | 53% | 22% | 1 |
+| guarded | 71% (65–77) | 80% | 76% | 68% | 55% | 2 |
+| full | 79% (73–84) | 100% | 99% | 65% | 42% | 0 |
 
 **qwen2.5 7B**
 
@@ -145,7 +146,10 @@ The other qwen rows are in its full report.
 
 ![Score after each compaction, llama](results/test-llama/decay.png)
 
-- TBD: headline findings, each backed by the paired table in the summaries.
+- **llama, whole transcript against `strong_baseline`:** +32/−11 probes overall (p=0.002); recall +16/−0 (p<0.001); behaviour +16/−11 (p=0.44).
+- **llama, `guarded` against `strong_baseline`:** +21/−16 overall (p=0.51); behaviour +19/−10 (p=0.14); recall +2/−6 (p=0.29). Failed attempts go from 40% to 55%, but that is +11/−5 probes (p=0.21).
+- **llama, `naive` against `strong_baseline`:** +12/−48 (p<0.001). A careful prompt beats "summarize this conversation" clearly, for one call either way.
+- **qwen:** TBD.
 
 Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. Two small models, one 7B judge and 8 test scenarios mean these numbers are a starting point, not a ranking.
 
@@ -155,7 +159,7 @@ Results are kept, including the ones where our method lost.
 
 1. **First test set (v1), qwen only.** `strong_baseline` 61% (54–67), `structured_nocheck` 53% (46–59), `structured` 50% (43–57), `full` 66%. Our structured note lost. Report: [results/test-v1/](results/test-v1/summary.md).
 2. **Retiring v1.** Tuning a new method on a test set we'd already seen would overfit it. So the v1 test scenarios moved to `dev`, and 8 new test scenarios were written and frozen (`scenarios/test_set.sha256`) before any work on `guarded` began. The new scenarios are shorter (about 1,470 tokens on average, against about 1,660), so the note limit compresses them less.
-3. **Dev runs.** On qwen, `guarded` lost (51% against 59%), and even the whole transcript didn't help behaviour (42% against 45%): the model was the limit, not memory. On llama the whole transcript did help (80% against 60%), and `guarded` won behaviour (+31/−14 probes, sign test p=0.016) while losing recall (+5/−21, p=0.002). That's why llama is the main model here. Reports: [results/dev-v2/](results/dev-v2/summary.md), [results/dev-llama/](results/dev-llama/summary.md).
+3. **Dev runs.** On qwen, `guarded` lost (51% against 59%), and even the whole transcript didn't help behaviour (42% against 45%): the model was the limit, not memory. On llama the whole transcript did help (80% against 60%), and `guarded` won behaviour (+31/−14 probes, sign test p=0.016) while losing recall (+5/−21, p=0.002). That's why llama is the main model here. On the frozen test set these llama effects were smaller and mostly not significant (see [Results](#results)). Reports: [results/dev-v2/](results/dev-v2/summary.md), [results/dev-llama/](results/dev-llama/summary.md).
 
 ## Adding a scenario
 
@@ -201,7 +205,7 @@ Rules:
 - **Teaching to the test.** The structured note's sections and the guarded ledger mirror the benchmark's fact types. We mitigate this by giving `strong_baseline` the same categories, and by freezing test scenarios before tuning prompts, but the risk remains.
 - **Few models, one judge.** Two small local models (llama 3.1 8B, qwen2.5 7B), both graded by qwen2.5 7B, so qwen grades its own answers. In the pilot, the 7B judge only became reliable after the checkers were rewritten as "PASS only if ...; otherwise FAIL". Use `spotcheck.py` before trusting judge grades.
 - **Models apply memory unevenly.** Even with the full transcript, qwen 7B breaks some rules and repeats most failed attempts it is asked to repeat. The "kept vs full" column scores each strategy only on probes the full transcript passes, which separates what the note lost from what the model can't do.
-- **Short conversations.** The scenarios are 2–4k tokens, far below real sessions (100k+). The note size limit creates the compression pressure instead, so the compression ratios differ from production.
+- **Short conversations.** The scenarios are roughly 1,200–3,600 tokens (the test ones about 1,300 on average), far below real sessions (100k+). The note size limit creates the compression pressure instead, so the compression ratios differ from production.
 - **Probes see only the note.** Real agents usually also keep the most recent turns verbatim.
 - **Approximations.** Note size is estimated as characters / 4. With only 8 test scenarios, even the scenario-level bootstrap is rough. The paired sign tests are not corrected for multiple comparisons. Temperature 0 is not bit-identical across hardware and versions; the cache is what guarantees reruns.
 
