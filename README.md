@@ -120,7 +120,7 @@ Useful flags: `--split dev|test|all`, `--judge-model` (grade with a different mo
 
 ## Results
 
-Frozen test set: 8 scenarios, 96 probes, 3 handoffs each. Answer models `llama3.1:8b` and `qwen2.5:7b-instruct` on Ollama (16k context), both judged by `qwen2.5:7b-instruct`, at temperature 0, with a 400-token note limit. Full reports: [llama](results/test-llama/summary.md), [qwen](results/test-qwen/summary.md).
+Frozen test set: 8 scenarios, 96 probes, 3 handoffs each. Answer models `llama3.1:8b` and `qwen2.5:7b-instruct` on Ollama (16k context), both judged by `qwen2.5:7b-instruct`, at temperature 0, with a 400-token note limit. Full reports: [llama](results/test-llama/summary.md), [qwen](results/test-qwen/summary.md). For a plain-language version with examples, open [results/report.html](results/report.html) in a browser after cloning.
 
 **llama 3.1 8B**
 

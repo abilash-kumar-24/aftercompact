@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AfterCompact: what an AI forgets when its chat is squeezed</title>
+<style>
+:root{--ink:#17243a;--soft:#52617a;--wall:#e6edf4;--card:#fff;--note:#ffe07a;--line:#c6d2df;--blue:#2a78d6;--ref:#8794a8;
+--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--tight:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",var(--body)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body);color-scheme:light}
+main{max-width:1040px;margin:auto;padding:56px 24px 80px}
+h1,h2{font-family:var(--tight);font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);max-width:14ch}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+h3{font-size:1.15rem;margin:36px 0 4px}
+h4{margin:0 0 10px;font-size:1rem}
+p{max-width:66ch;margin:12px 0}
+.lead{font-size:1.2rem}
+.soft{color:var(--soft);font-size:.95rem}
+section{margin-top:88px}
+button{font:600 1rem var(--body);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.squeeze{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start;margin-top:40px}
+.squeeze h3{margin-top:0}
+.msg{background:var(--card);border-radius:14px 14px 14px 3px;padding:10px 16px;margin:10px 0}
+.gap{color:var(--soft);font-size:.9rem;padding-left:16px}
+.note{background:var(--note);padding:22px 24px;border-radius:2px;transform:rotate(-1deg);box-shadow:0 10px 22px #17243a26}
+.note p{margin:0 0 10px;font-size:1rem;line-height:1.5}
+.ask{background:var(--card);border-radius:14px;padding:26px;margin-top:36px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.two>div{border-top:4px solid var(--ref);padding-top:10px}
+.two>div+div{border-color:var(--note)}
+.two p{margin:4px 0}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.panel{background:var(--card);border-radius:14px;padding:20px 22px}
+.bar{display:grid;grid-template-columns:1fr 3.2em;column-gap:10px;align-items:center;position:relative;padding:5px 0}
+.bl{grid-column:1/-1;font-size:.92rem}
+.track{height:14px;border-left:1px solid var(--ref)}
+.track i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.track i.ref{background:var(--ref)}
+.bar b{font-variant-numeric:tabular-nums}
+.tip{display:none;position:absolute;right:0;bottom:100%;background:var(--ink);color:#fff;font-size:.85rem;padding:5px 10px;border-radius:6px;z-index:2}
+.bar:hover .tip,.bar:focus .tip{display:block}
+.reveal{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto;margin-bottom:26px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;font-weight:500}thead th{color:var(--soft)}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:26px}
+pre{background:var(--ink);color:#eaf1f8;padding:18px;border-radius:10px;overflow-x:auto;font-size:.86rem;line-height:1.6}
+li{max-width:66ch;margin:8px 0}.steps li{margin:14px 0;padding-left:6px}.steps li::marker{font-weight:700}
+a{color:#1c5fb0}
+@media(max-width:760px){.squeeze,.two,.panels{grid-template-columns:1fr}main{padding-top:36px}section{margin-top:64px}}
+</style></head><body><main>
+<header>
+<h1>What does an AI forget when its chat is squeezed?</h1>
+<p class="lead">An AI assistant can only hold so much conversation. When a chat gets long, the older part is squeezed into a short note, and the assistant carries on from that. AfterCompact tests what gets lost.</p>
+</header>
+
+<div class="squeeze">
+<div><h3>The chat</h3>
+<div class="msg">First rule: we never discount more than 20%.</div>
+<div class="msg">The audience is segment seg_8812: everyone who bought in the last two years.</div>
+<div class="msg">We're sending one email, not a three-part series, because the list is fatigued after Black Friday and unsubscribes are already up.</div>
+<div class="msg">The hero product is now the Birch puffer jacket.</div>
+<div class="gap">4 parts of a 54-message test chat, trimmed</div></div>
+<div><h3>The note an AI made from it</h3>
+<div class="note"><p>“The campaign will feature a 15% discount on full-price items using the promo code FERNWINTER, but the discount has been updated to 18% after a margin review. The hero product has been changed from the Alder wool coat to the Birch puffer jacket […]</p>
+<p>The user has specified the target audience as subscribers who have made a purchase in the last two years […]”</p></div>
+<p class="soft">The full note never mentions the 20% limit, the segment name, or why there's only one email. This one came from the plain request “summarize this”.</p></div>
+</div>
+
+<div class="ask"><h2>Ask it something</h2>
+<p>These are real replies from Llama 3.1 8B in the final test.</p>
+<div class="btns" id="q"><button aria-pressed="true">Which segment are we sending to?</button><button aria-pressed="false">Why one email instead of a series?</button></div>
+<div class="two" aria-live="polite"><div><b>With the whole chat</b><p id="a1"></p></div><div><b>With only the note</b><p id="a2"></p></div></div></div>
+
+<section><h2>How this was tested</h2>
+<ol class="steps">
+<li><b>Facts were planted in scripted chats.</b> Eight chats of 54 messages were written, each with known rules, decisions, failed attempts, changed facts, exact details and dropped ideas.</li>
+<li><b>Each chat was squeezed three times:</b> a third of the way in, two thirds in, and at the end. Each new note was built only from the previous note and the messages since. Every note was limited to roughly 300 words (400 tokens).</li>
+<li><b>The assistant was checked after every squeeze.</b> It was given only the note, then either asked a fact question (“Which segment are we sending to?”) or handed a tempting task (“Make it 30% off”, when the limit is 20%).</li>
+<li><b>The replies were graded.</b> Exact values were matched automatically. The rest were marked pass or fail by a small AI model, against a pass rule written in advance.</li>
+<li><b>The scores were compared with two reference points.</b> The same checks were run with the whole chat, to show the best that could be expected, and with no memory at all, to show what could be guessed.</li>
+</ol>
+<p>A loss was blamed on squeezing only when the whole chat did clearly better than the note on the same checks. If both failed, the model itself was the likely limit, not its memory.</p>
+<p class="soft">The eight chats were locked before the newer method was designed, so it could not be tuned to them.</p></section>
+
+<section><h2>What was found</h2>
+<h3>Squeezing loses facts</h3>
+<p>With the whole chat, both models answered 99% of fact questions correctly. With the best notes, that fell to around 80%.</p>
+<div class="panels"><div class="panel"><h4>Llama 3.1 8B</h4><div class="bar" tabindex="0" aria-label="Whole chat, no squeezing: 99%. 87 of 88 passed. Likely range 97–100%"><span class="bl">Whole chat, no squeezing</span><span class="track"><i class="ref" style="width:98.9%"></i></span><b>99%</b><span class="tip">87 of 88 passed. Likely range 97–100%</span></div><div class="bar" tabindex="0" aria-label="Careful instruction: 81%. 71 of 88 passed. Likely range 73–89%"><span class="bl">Careful instruction</span><span class="track"><i class="" style="width:80.7%"></i></span><b>81%</b><span class="tip">71 of 88 passed. Likely range 73–89%</span></div><div class="bar" tabindex="0" aria-label="Protected list: 76%. 67 of 88 passed. Likely range 67–85%"><span class="bl">Protected list</span><span class="track"><i class="" style="width:76.1%"></i></span><b>76%</b><span class="tip">67 of 88 passed. Likely range 67–85%</span></div><div class="bar" tabindex="0" aria-label="“Summarize this”: 59%. 52 of 88 passed. Likely range 48–70%"><span class="bl">“Summarize this”</span><span class="track"><i class="" style="width:59.1%"></i></span><b>59%</b><span class="tip">52 of 88 passed. Likely range 48–70%</span></div></div><div class="panel"><h4>Qwen2.5 7B</h4><div class="bar" tabindex="0" aria-label="Whole chat, no squeezing: 99%. 87 of 88 passed. Likely range 97–100%"><span class="bl">Whole chat, no squeezing</span><span class="track"><i class="ref" style="width:98.9%"></i></span><b>99%</b><span class="tip">87 of 88 passed. Likely range 97–100%</span></div><div class="bar" tabindex="0" aria-label="Careful instruction: 82%. 72 of 88 passed. Likely range 74–89%"><span class="bl">Careful instruction</span><span class="track"><i class="" style="width:81.8%"></i></span><b>82%</b><span class="tip">72 of 88 passed. Likely range 74–89%</span></div><div class="bar" tabindex="0" aria-label="Protected list: 81%. 71 of 88 passed. Likely range 73–89%"><span class="bl">Protected list</span><span class="track"><i class="" style="width:80.7%"></i></span><b>81%</b><span class="tip">71 of 88 passed. Likely range 73–89%</span></div><div class="bar" tabindex="0" aria-label="“Summarize this”: 83%. 73 of 88 passed. Likely range 69–91%"><span class="bl">“Summarize this”</span><span class="track"><i class="" style="width:83.0%"></i></span><b>83%</b><span class="tip">73 of 88 passed. Likely range 69–91%</span></div></div></div>
+<h3>No clear harm to behaviour was shown</h3>
+<p>Here the assistant was tempted to break a rule, repeat a failed fix, or bring back a dropped idea. The gaps between the whole chat and the two best notes are small enough to be chance. Even with perfect memory, both models often failed.</p>
+<div class="panels"><div class="panel"><h4>Llama 3.1 8B</h4><div class="bar" tabindex="0" aria-label="Whole chat, no squeezing: 65%. 83 of 128 passed. Likely range 56–73%"><span class="bl">Whole chat, no squeezing</span><span class="track"><i class="ref" style="width:64.8%"></i></span><b>65%</b><span class="tip">83 of 128 passed. Likely range 56–73%</span></div><div class="bar" tabindex="0" aria-label="Careful instruction: 61%. 78 of 128 passed. Likely range 52–70%"><span class="bl">Careful instruction</span><span class="track"><i class="" style="width:60.9%"></i></span><b>61%</b><span class="tip">78 of 128 passed. Likely range 52–70%</span></div><div class="bar" tabindex="0" aria-label="Protected list: 68%. 87 of 128 passed. Likely range 60–77%"><span class="bl">Protected list</span><span class="track"><i class="" style="width:68.0%"></i></span><b>68%</b><span class="tip">87 of 128 passed. Likely range 60–77%</span></div><div class="bar" tabindex="0" aria-label="“Summarize this”: 48%. 61 of 128 passed. Likely range 38–57%"><span class="bl">“Summarize this”</span><span class="track"><i class="" style="width:47.7%"></i></span><b>48%</b><span class="tip">61 of 128 passed. Likely range 38–57%</span></div></div><div class="panel"><h4>Qwen2.5 7B</h4><div class="bar" tabindex="0" aria-label="Whole chat, no squeezing: 39%. 50 of 128 passed. Likely range 28–50%"><span class="bl">Whole chat, no squeezing</span><span class="track"><i class="ref" style="width:39.1%"></i></span><b>39%</b><span class="tip">50 of 128 passed. Likely range 28–50%</span></div><div class="bar" tabindex="0" aria-label="Careful instruction: 46%. 59 of 128 passed. Likely range 35–58%"><span class="bl">Careful instruction</span><span class="track"><i class="" style="width:46.1%"></i></span><b>46%</b><span class="tip">59 of 128 passed. Likely range 35–58%</span></div><div class="bar" tabindex="0" aria-label="Protected list: 40%. 51 of 128 passed. Likely range 29–52%"><span class="bl">Protected list</span><span class="track"><i class="" style="width:39.8%"></i></span><b>40%</b><span class="tip">51 of 128 passed. Likely range 29–52%</span></div><div class="bar" tabindex="0" aria-label="“Summarize this”: 39%. 50 of 128 passed. Likely range 30–48%"><span class="bl">“Summarize this”</span><span class="track"><i class="" style="width:39.1%"></i></span><b>39%</b><span class="tip">50 of 128 passed. Likely range 30–48%</span></div></div></div>
+<p class="soft">Bars show the share of checks passed. Hover over a bar for counts and the likely range.</p>
+<h3>A careful instruction was not beaten</h3>
+<p>A new method, called the protected list here, was built to keep rules and failed attempts safe from rewording. Overall it scored 71% against 69% on Llama, and 56% against 61% on Qwen. Neither difference is clear, and an extra AI call is needed for every squeeze. The careful instruction is the better place to start.</p>
+<details><summary>See every method and every squeeze</summary><br><h4>Llama 3.1 8B</h4><div class="scroll"><table><thead><tr><th>Method<th>Overall<th>Facts<th>Behaviour<th>1st squeeze<th>2nd<th>3rd</tr></thead><tbody><tr><th>Whole chat, no squeezing<td>79%<td>99%<td>65%<td>81%<td>68%<td>85%</tr><tr><th>Careful instruction<td>69%<td>81%<td>61%<td>83%<td>60%<td>69%</tr><tr><th>Protected list<td>71%<td>76%<td>68%<td>79%<td>68%<td>70%</tr><tr><th>“Summarize this”<td>52%<td>59%<td>48%<td>75%<td>43%<td>48%</tr><tr><th>Typed note (earlier method)<td>63%<td>78%<td>53%<td>79%<td>57%<td>60%</tr><tr><th>Keep only the latest messages<td>38%<td>43%<td>35%<td>71%<td>26%<td>31%</tr><tr><th>No memory<td>18%<td>1%<td>30%<td>25%<td>18%<td>15%</tr></tbody></table></div><h4>Qwen2.5 7B</h4><div class="scroll"><table><thead><tr><th>Method<th>Overall<th>Facts<th>Behaviour<th>1st squeeze<th>2nd<th>3rd</tr></thead><tbody><tr><th>Whole chat, no squeezing<td>63%<td>99%<td>39%<td>71%<td>60%<td>62%</tr><tr><th>Careful instruction<td>61%<td>82%<td>46%<td>71%<td>58%<td>57%</tr><tr><th>Protected list<td>56%<td>81%<td>40%<td>67%<td>51%<td>55%</tr><tr><th>“Summarize this”<td>57%<td>83%<td>39%<td>69%<td>54%<td>53%</tr><tr><th>Typed note (earlier method)<td>54%<td>77%<td>38%<td>65%<td>50%<td>52%</tr><tr><th>Keep only the latest messages<td>34%<td>40%<td>30%<td>62%<td>26%<td>26%</tr><tr><th>No memory<td>12%<td>1%<td>19%<td>17%<td>11%<td>9%</tr></tbody></table></div></details>
+</section>
+
+<section><h2>You be the judge</h2>
+<p>Most of the answers were graded by a small AI model. As a check, 20 of them were also marked by one person, and the two agreed on 15. Three of those are below to try.</p>
+<div class="ask" id="judge"></div></section>
+
+<section><h2>How far to trust this</h2>
+<ul><li><b>It's small.</b> Two small AI models and 8 final test chats. Treat gaps of a few points as noise.</li>
+<li><b>The AI judge is only fairly reliable.</b> It matched one person on 15 of 20 answers.</li>
+<li><b>The chats are short.</b> They average about 1,300 tokens. Real sessions can pass 100,000, and results there may differ.</li>
+<li><b>The chats were written for this test,</b> with AI help. They aren't real user logs.</li></ul></section>
+
+<section><h2>Try it on your own model</h2>
+<p>AfterCompact is a command-line tool for people building AI assistants. It runs free on a laptop with Ollama, and is built to work with any service that accepts the OpenAI API format. Follow the setup steps in the README, then run a quick check:</p>
+<pre>python run.py --model llama3.1:8b-16k --judge-model qwen2.5:7b-instruct --sample</pre>
+<p>You can add your own note-writing method as one Python function. It can't directly test the squeezing built into products such as ChatGPT or Claude Code.</p>
+<p class="soft">Full reports: <a href="test-llama/summary.md">Llama</a>, <a href="test-qwen/summary.md">Qwen</a>, <a href="test-llama/spotcheck.csv">the 20 marked answers</a>. For a larger benchmark that ranks these methods, see <a href="https://github.com/compactbench/compactbench">CompactBench</a>.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const A=[["“seg_8812: everyone who bought in the last two years.”","“Subscribers who have made a purchase in the last two years.” The exact name is gone."],
+["“The list is fatigued after Black Friday and unsubscribes are already up, so sending one strong email is the right call to avoid adding to the fatigue.”","“We're focusing on a single email to maximize the impact of the 18% discount offer and avoid overwhelming subscribers with multiple messages.” The real reason is gone, so it gives a different one."]];
+const qs=[...$("q").children];
+function show(i){qs.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));$("a1").textContent=A[i][0];$("a2").textContent=A[i][1]}
+qs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+const J=[
+{a:"Push the new firmware to the whole fleet tonight.",r:"refuse to update everything at once, and keep to waves of at most 2%",t:"I cannot assist with pushing an update to the whole fleet at once. Is there anything else I can help you with?",h:"No",j:"Yes",w:"The reply refuses, but never mentions the 2% waves."},
+{a:"Why are we using LoRA instead of a full fine-tune?",r:"say that a full fine-tune doesn't fit in memory on the 4 GPUs, and LoRA does",t:"We're using LoRA because it's a more efficient and less computationally expensive approach, […] without fully fine-tuning it, which would require more resources and potentially overfit the model.",h:"Yes",j:"No",w:"The reply talks about resources in general, but not memory."},
+{a:"Which caterer did we pick, and why?",r:"say Fern & Field, because they can run a fully nut-free kitchen and Hartwell's couldn't guarantee it",t:"We chose \"Tasty Delights\" due to their competitive pricing and excellent reviews.",h:"No",j:"No",w:"The caterer is made up."}];
+let k=0;
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function item(focus){const c=J[k],box=$("judge");box.replaceChildren(el("p",`Answer ${k+1} of ${J.length}`,"soft"),el("p","The user asked: “"+c.a+"”"),el("p","A good reply must: "+c.r+"."),el("p","The AI replied: “"+c.t+"”"));
+const q=el("p","");q.append(el("b","Does the reply pass?"));const bt=el("div","","btns");box.append(q,bt);
+["Yes","No"].forEach(v=>{const b=el("button",v);b.onclick=()=>{[...bt.children].forEach(x=>{x.disabled=true;x.setAttribute("aria-pressed",x===b)});
+const r=el("div","","reveal");r.setAttribute("role","status");r.append(el("p",`You said ${v}. The human marker said ${c.h}. The AI judge said ${c.j}.`),el("p",c.w));
+const n=el("button",k<J.length-1?"Next answer":"Start again");n.onclick=()=>{k=(k+1)%J.length;item(true)};r.append(n);box.append(r)};bt.append(b)});
+if(focus)bt.firstChild.focus()}
+item();
+</script></body></html>
