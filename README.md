@@ -152,7 +152,7 @@ The other qwen rows are in its full report.
 - **qwen, whole transcript against `strong_baseline`:** +29/−23 overall (p=0.49); recall +15/−0 (p<0.001); behaviour +14/−23 (p=0.19).
 - **qwen, `guarded` against `strong_baseline`:** +15/−24 overall (p=0.20); behaviour +11/−19 (p=0.20); recall +4/−5 (p=1.00). Rules, which the ledger is meant to protect, come out lower: 34% against 50% (+4/−14, p=0.03, one of many comparisons).
 
-Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. Two small models, one 7B judge and 8 test scenarios mean these numbers are a starting point, not a ranking.
+Judge check: on 20 judged answers sampled from the llama run across strategies and probe kinds, the 7B judge agreed with one human on **15 of 20 (75%, Cohen's kappa 0.49)**, which is only moderate. The five disagreements went both ways: the judge was stricter on three recall answers and more lenient on two behaviour answers. The human saw plain-language versions of the items, with long responses shortened ([marked sheet](results/test-llama/spotcheck.csv)). So treat small gaps between strategies with extra caution. Two small models, one 7B judge and 8 test scenarios mean these numbers are a starting point, not a ranking.
 
 ### History
 
