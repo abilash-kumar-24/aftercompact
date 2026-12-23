@@ -111,7 +111,7 @@ a{color:#1c5fb0}
 <li><b>The chats were written for this test,</b> with AI help. They aren't real user logs.</li></ul></section>
 
 <section><h2>Try it on your own model</h2>
-<p>AfterCompact is a command-line tool for people building AI assistants. It runs free on a laptop with Ollama, and is built to work with any service that accepts the OpenAI API format. Follow the setup steps in the README, then run a quick check:</p>
+<p>AfterCompact is a command-line tool for people building AI assistants. It runs free on a laptop with Ollama. Full tests have been run on Llama 3.1 8B and Qwen2.5 7B. Claude and OpenAI models are supported in the code, but have not yet been tried against the real, paid services. Follow the setup steps in the README, then run a quick check:</p>
 <pre>python run.py --model llama3.1:8b-16k --judge-model qwen2.5:7b-instruct --sample</pre>
 <p>You can add your own note-writing method as one Python function. It can't directly test the squeezing built into products such as ChatGPT or Claude Code.</p>
 <p class="soft">Full reports: <a href="test-llama/summary.md">Llama</a>, <a href="test-qwen/summary.md">Qwen</a>, <a href="test-llama/spotcheck.csv">the 20 marked answers</a>. For a larger benchmark that ranks these methods, see <a href="https://github.com/compactbench/compactbench">CompactBench</a>.</p></section>

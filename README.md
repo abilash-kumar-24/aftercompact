@@ -80,7 +80,7 @@ Two variants were tried on the dev set and dropped, and they stay in the code so
 
 ## Quickstart (free, runs locally)
 
-No paid API needed. Models run on your machine through [Ollama](https://ollama.com). The code talks to any OpenAI-compatible endpoint, so a free hosted tier (Groq, Gemini, OpenRouter) also works; see `.env.example`.
+No paid API needed. Models run on your machine through [Ollama](https://ollama.com). The code uses the OpenAI chat API format, so hosted services that accept it (Groq, Gemini, OpenRouter, OpenAI, Claude) should work too; see [Which models work](#which-models-work) and `.env.example`.
 
 ```bash
 # 1. Python 3.11 env
@@ -116,7 +116,19 @@ python spotcheck.py score results/spotcheck.csv  # agreement + Cohen's kappa
 
 Useful flags: `--split dev|test|all`, `--judge-model` (grade with a different model), `--budget` (note size limit), `--scenarios id1,id2`, `--strategies naive,guarded`. To run the answer model on a hosted endpoint while the judge stays local, set `OPENAI_BASE_URL` for the answer model and `AFTERCOMPACT_JUDGE_BASE_URL` for the judge.
 
-**Reproducibility.** Temperature is 0, and every model response is cached in `.cache/`, keyed by a hash of the full request. Rerunning the same command is instant and gives identical results. Pin the exact model tag in `.env` and record its ID from `ollama list`; tags can be re-published upstream.
+### Which models work
+
+| models | status |
+|---|---|
+| Llama 3.1 8B, Qwen2.5 7B (Ollama) | Tested: full runs, published below. |
+| Mistral 7B (Ollama) | Quick `--sample` check only: ran without errors. |
+| Other Ollama models | Should work. |
+| Claude, OpenAI | Handled in code from their documented limits and tested against a local stand-in, **not yet against the real, paid APIs**. |
+| Groq, Gemini, OpenRouter | Should work; no published results. |
+
+Some hosted models reject settings this tool sends. Current Claude models refuse `temperature: 0` and plain JSON mode; OpenAI's reasoning models refuse `max_tokens`. When a service rejects one of these, the tool prints a note, drops it for that model, and leaves extra room for hidden reasoning. Without temperature 0, a fresh run can give different answers; cached answers still replay identically. Hosted models may cost money: a full run makes about 2,600 calls, so start with `--sample`.
+
+**Reproducibility.** Temperature is 0 where the model accepts it, and every model response is cached in `.cache/`, keyed by a hash of the full request. Rerunning the same command is instant and gives identical results. Pin the exact model tag in `.env` and record its ID from `ollama list`; tags can be re-published upstream.
 
 ## Results
 

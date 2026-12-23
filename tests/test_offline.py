@@ -131,6 +131,63 @@ class TestModels(unittest.TestCase):
                 mock.patch.object(models, "_call_api", api):
             self.assertEqual(grader.judge("some-model", "s", "u"), (True, "ok"))
 
+    def test_adapts_to_models_that_reject_settings(self):
+        """A local stub answers 400 the way Claude, OpenAI reasoning models and a bad request do."""
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from openai import BadRequestError
+        rejects = {"claude-like": {"temperature", "response_format"}, "gpt-like": {"max_tokens", "temperature"},
+                   "plain": set(), "broken": {"messages"}, "thinks-forever": {"temperature"}}
+        seen = []
+
+        class Stub(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                seen.append(body)
+                bad = sorted(rejects[body["model"]] & set(body))
+                stuck = body["model"] == "thinks-forever"
+                out = {"error": {"message": f"{bad[0]} is not supported"}} if bad else {
+                    "id": "x", "object": "chat.completion", "created": 0, "model": body["model"],
+                    "choices": [{"index": 0, "finish_reason": "length" if stuck else "stop",
+                                 "message": {"role": "assistant", "content": "" if stuck else "hi"}}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
+                data = json.dumps(out).encode()
+                self.send_response(400 if bad else 200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("localhost", 0), Stub)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        call = lambda m: models._call_api({"model": m, "messages": [{"role": "user", "content": "q"}], "max_tokens": 100,
+                                           "temperature": 0, "json": True, "base_url": f"http://localhost:{srv.server_port}/v1"})
+        with mock.patch.object(models, "_rejected", {}), mock.patch.object(models, "_clients", {}), mock.patch("builtins.print"):
+            self.assertEqual(call("plain")["text"], "hi")
+            self.assertEqual((seen[-1]["temperature"], seen[-1]["max_tokens"]), (0, 100))  # local models: unchanged
+            self.assertIn("response_format", seen[-1])
+
+            self.assertEqual(call("claude-like")["text"], "hi")
+            self.assertFalse({"temperature", "response_format"} & set(seen[-1]))
+            self.assertEqual(seen[-1]["max_tokens"], 100 + models.THINKING_ROOM)
+            n = len(seen)
+            call("claude-like")
+            self.assertEqual(len(seen), n + 1)  # learned: no repeated 400s
+
+            self.assertEqual(call("gpt-like")["text"], "hi")
+            self.assertNotIn("max_tokens", seen[-1])
+            self.assertEqual(seen[-1]["max_completion_tokens"], 100 + models.THINKING_ROOM)
+
+            self.assertIn("error", call("thinks-forever"))
+            with self.assertRaises(BadRequestError):
+                call("broken")
+
+
 class TestStrategies(unittest.TestCase):
     def test_truncate_and_cap_respect_budget(self):
         turns = TINY["turns"] * 20

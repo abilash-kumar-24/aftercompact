@@ -23,6 +23,15 @@ usage = Counter()
 # Tests can swap the fake's behaviour: fn(messages, tag, json_mode) -> str
 fake_responder = None
 
+# Settings each (endpoint, model) has rejected with a 400, learned from the error on first use.
+# Current Claude models reject temperature=0 and json_object; OpenAI reasoning models reject
+# max_tokens and temperature.
+_rejected = {}
+OPTIONAL = ("temperature", "response_format", "max_tokens")
+# ponytail: fixed extra room so hidden reasoning doesn't eat the answer's limit; make it a setting
+# if a model needs more (an answer that still comes back empty is recorded as an error).
+THINKING_ROOM = 4096
+
 _clients = {}  # one per endpoint: the judge may run elsewhere (AFTERCOMPACT_JUDGE_BASE_URL)
 
 
@@ -63,6 +72,16 @@ def complete(model, messages, *, tag, max_tokens=1024, json_mode=False):
     return out
 
 
+def _without(kwargs, rejected):
+    """kwargs minus the settings this model rejected. Prompts already ask for JSON in words, so
+    dropping response_format is safe: parse_json finds the object in plain text."""
+    out = {k: v for k, v in kwargs.items() if k not in rejected}
+    if rejected & {"temperature", "max_tokens"}:  # both mark a model that thinks before answering
+        name = "max_completion_tokens" if "max_tokens" in rejected else "max_tokens"
+        out[name] = kwargs["max_tokens"] + THINKING_ROOM
+    return out
+
+
 def _call_api(req):
     client = _clients.get(req["base_url"])
     if client is None:
@@ -73,7 +92,7 @@ def _call_api(req):
         client = _clients[req["base_url"]] = OpenAI(
             base_url=req["base_url"], api_key="ollama" if local else os.getenv("OPENAI_API_KEY") or "unused",
             max_retries=8, timeout=900)
-    from openai import InternalServerError
+    from openai import BadRequestError, InternalServerError
     kwargs = {"model": req["model"], "messages": req["messages"],
               "max_tokens": req["max_tokens"], "temperature": 0}
     if req["json"]:
@@ -82,8 +101,18 @@ def _call_api(req):
         # Reasoning models otherwise spend max_tokens thinking and return no content; off also
         # matches the non-reasoning qwen baseline.
         kwargs["extra_body"] = {"reasoning": {"enabled": False}}
+    rejected = _rejected.setdefault((req["base_url"], req["model"]), set())
     try:
-        r = client.chat.completions.create(**kwargs)
+        while True:
+            try:
+                r = client.chat.completions.create(**_without(kwargs, rejected))
+                break
+            except BadRequestError as e:
+                bad = next((p for p in OPTIONAL if p in kwargs and p not in rejected and p in str(e)), None)
+                if bad is None:
+                    raise
+                rejected.add(bad)
+                print(f"note: {req['model']} rejects {bad}; continuing without it")
     except InternalServerError as e:
         # e.g. Ollama aborting a repetition loop ("token repeat limit reached"). At temperature 0
         # a retry loops again, so record an empty answer (graded as a fail) instead of crashing.
@@ -91,6 +120,10 @@ def _call_api(req):
     text = r.choices[0].message.content or ""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()  # reasoning models
     u = r.usage
+    if not text and rejected and r.choices[0].finish_reason == "length":
+        return {"text": "", "in_tokens": getattr(u, "prompt_tokens", 0) or 0,
+                "out_tokens": getattr(u, "completion_tokens", 0) or 0,
+                "error": "output limit reached before any answer"}
     return {"text": text, "in_tokens": getattr(u, "prompt_tokens", 0) or 0,
             "out_tokens": getattr(u, "completion_tokens", 0) or 0}
 
