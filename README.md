@@ -6,9 +6,9 @@ AfterCompact tests what an assistant *does* after its conversation has been comp
 
 **What we found so far** (frozen test set, two free 7–8B local models; details in [Results](#results)):
 
-- **A 400-token note mostly costs recall, not behaviour.** With llama 3.1 8B, the whole transcript beats the best single-prompt note 79% to 69% (paired sign test p=0.002). All of that clear gap is recall (99% against 81%), and the largest part is decisions and their reasons (94% against 25%). On behaviour the gap is 65% against 61%, which is within noise. qwen2.5 7B: TBD.
-- **Our `guarded` note ties a single well-written prompt.** It keeps rules and failed attempts in a ledger that code never rewrites. On llama it scores 71% against 69% for `strong_baseline` (p=0.51), with behaviour up (68% against 61%, p=0.14) and recall down (76% against 81%, p=0.29). Neither difference is significant, and it costs a second model call per compaction. Start with the prompt.
-- **Our dev-set findings shrank on the frozen test set.** On dev, `guarded` won behaviour (p=0.016) and lost recall (p=0.002). The direction held on test, the significance didn't. That is why the test set is frozen.
+- **A 400-token note clearly costs recall; we found no clear cost to behaviour.** With llama 3.1 8B, the whole transcript beats the best single-prompt note 79% to 69% (paired sign test p=0.002). All of that clear gap is recall (99% against 81%), and the largest part is decisions and their reasons (94% against 25%). On behaviour the gap is 65% against 61%, which is within noise. qwen2.5 7B shows the same pattern: recall 99% against 82% (p<0.001), and behaviour 39% against 46%, also within noise. It passes under half of the behaviour probes even with perfect memory.
+- **Our `guarded` note does not beat a single well-written prompt.** It keeps rules and failed attempts in a ledger that code never rewrites. On llama it scores 71% against 69% for `strong_baseline` (p=0.51), with behaviour up (68% against 61%, p=0.14) and recall down (76% against 81%, p=0.29). On qwen it scores 56% against 61% (p=0.20). None of these differences is significant, and it costs a second model call per compaction. Start with the prompt.
+- **Our dev-set findings shrank on the frozen test set.** On llama dev, `guarded` won behaviour (p=0.016) and lost recall (p=0.002). The direction held on test, the significance didn't. That is why the test set is frozen.
 
 ## The problem
 
@@ -138,9 +138,9 @@ Frozen test set: 8 scenarios, 96 probes, 3 handoffs each. Answer models `llama3.
 
 | strategy | score (95% CI) | kept vs full | recall | behaviour | failed attempts | compaction calls / handoff |
 |---|---|---|---|---|---|---|
-| strong_baseline | TBD | TBD | TBD | TBD | TBD | 1 |
-| guarded | TBD | TBD | TBD | TBD | TBD | 2 |
-| full | TBD | 100% | TBD | TBD | TBD | 0 |
+| strong_baseline | 61% (53–69) | 79% | 82% | 46% | 18% | 1 |
+| guarded | 56% (47–66) | 73% | 81% | 40% | 18% | 2 |
+| full | 63% (57–70) | 100% | 99% | 39% | 10% | 0 |
 
 The other qwen rows are in its full report.
 
@@ -148,8 +148,9 @@ The other qwen rows are in its full report.
 
 - **llama, whole transcript against `strong_baseline`:** +32/−11 probes overall (p=0.002); recall +16/−0 (p<0.001); behaviour +16/−11 (p=0.44).
 - **llama, `guarded` against `strong_baseline`:** +21/−16 overall (p=0.51); behaviour +19/−10 (p=0.14); recall +2/−6 (p=0.29). Failed attempts go from 40% to 55%, but that is +11/−5 probes (p=0.21).
-- **llama, `naive` against `strong_baseline`:** +12/−48 (p<0.001). A careful prompt beats "summarize this conversation" clearly, for one call either way.
-- **qwen:** TBD.
+- **llama, `naive` against `strong_baseline`:** +12/−48 (p<0.001). A careful prompt beats "summarize this conversation" clearly, for one call either way. On qwen the same comparison is not significant (+19/−27, p=0.30).
+- **qwen, whole transcript against `strong_baseline`:** +29/−23 overall (p=0.49); recall +15/−0 (p<0.001); behaviour +14/−23 (p=0.19).
+- **qwen, `guarded` against `strong_baseline`:** +15/−24 overall (p=0.20); behaviour +11/−19 (p=0.20); recall +4/−5 (p=1.00). Rules, which the ledger is meant to protect, come out lower: 34% against 50% (+4/−14, p=0.03, one of many comparisons).
 
 Judge check: on 20 random judged answers, the 7B judge agreed with a human on **TBD**. Two small models, one 7B judge and 8 test scenarios mean these numbers are a starting point, not a ranking.
 
@@ -204,7 +205,7 @@ Rules:
 - **Small set.** 18 scenarios: 10 `dev` (used to tune prompts, including the retired v1 test set) and 8 `test` (frozen before `guarded` was designed, hashes in `scenarios/test_set.sha256`). Report numbers from `--split test` only. Confidence intervals are wide; read differences of a few points as noise.
 - **Teaching to the test.** The structured note's sections and the guarded ledger mirror the benchmark's fact types. We mitigate this by giving `strong_baseline` the same categories, and by freezing test scenarios before tuning prompts, but the risk remains.
 - **Few models, one judge.** Two small local models (llama 3.1 8B, qwen2.5 7B), both graded by qwen2.5 7B, so qwen grades its own answers. In the pilot, the 7B judge only became reliable after the checkers were rewritten as "PASS only if ...; otherwise FAIL". Use `spotcheck.py` before trusting judge grades.
-- **Models apply memory unevenly.** Even with the full transcript, qwen 7B breaks some rules and repeats most failed attempts it is asked to repeat. The "kept vs full" column scores each strategy only on probes the full transcript passes, which separates what the note lost from what the model can't do.
+- **Models apply memory unevenly.** Even with the full transcript, qwen 7B fails about half of the rule probes and 90% of the failed-attempt probes. The "kept vs full" column scores each strategy only on probes the full transcript passes, which separates what the note lost from what the model can't do.
 - **Short conversations.** The scenarios are roughly 1,200–3,600 tokens (the test ones about 1,300 on average), far below real sessions (100k+). The note size limit creates the compression pressure instead, so the compression ratios differ from production.
 - **Probes see only the note.** Real agents usually also keep the most recent turns verbatim.
 - **Approximations.** Note size is estimated as characters / 4. With only 8 test scenarios, even the scenario-level bootstrap is rough. The paired sign tests are not corrected for multiple comparisons. Temperature 0 is not bit-identical across hardware and versions; the cache is what guarantees reruns.
@@ -224,7 +225,7 @@ Like CompactBench, AfterCompact uses repeated handoffs (each note built from the
 - **Behaviour, not just answers.** Most compaction and memory benchmarks ask questions about what survived. Half of AfterCompact's probes are tasks that tempt the mistake: retry the fix that failed, break the rule, book the restaurant that was ruled out. They check what the assistant *does*. That needs an LLM judge, which CompactBench avoids by design, so we publish the judge prompts, a spot-check script and agreement numbers.
 - **Failed attempts and retracted ideas as their own fact types,** alongside rules, decisions, changed facts and exact details.
 - **Hand-written, readable scenarios** in 18 everyday domains (coding, data migration, finance, devops, legal, research, product, support, travel, home renovation, hiring, app release, wedding planning, ML, grant writing, email marketing, an insurance claim, firmware rollout). They're easy to audit and extend, but smaller and less adversarial than generated suites.
-- **The same method across models.** The same notes help one model's behaviour and do nothing for another's, so AfterCompact reports a full-transcript ceiling per model.
+- **The same method across models.** Models differ in how much they act on what they remember (65% against 39% on behaviour probes with the whole transcript), so AfterCompact reports a full-transcript ceiling per model.
 - **Free and local by default:** a 7–8B model on a laptop, cached responses, one command.
 
 AfterCompact is a small, transparent probe set. It complements CompactBench and task-level agent benchmarks; it doesn't replace them.
