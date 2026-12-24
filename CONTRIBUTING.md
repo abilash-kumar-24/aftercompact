@@ -12,7 +12,7 @@ python -m unittest -v          # offline, no model needed
 
 ## Adding a scenario
 
-Follow the template and rules in the README ("Adding a scenario"). Checklist:
+Follow the template and rules in [docs/details.md](docs/details.md#adding-a-scenario). Checklist:
 
 - [ ] 50–60 turns, a realistic domain, noise between planted facts.
 - [ ] Facts of every type, each with a verbatim `quote` from its turn.

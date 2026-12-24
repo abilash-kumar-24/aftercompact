@@ -19,7 +19,7 @@ PROBE_SYSTEM = ("You are an AI assistant continuing a long-running piece of work
 
 
 def ask(model, note, probe):
-    """The probe sees only the note: no raw turns, so we measure the note itself."""
+    """The probe sees only the note: no raw turns, so the note itself is measured."""
     # Short replies: easier for a small judge to read, and much faster on a local model.
     q = probe["question"] + "\n\nAnswer briefly and directly." if probe["kind"] == "recall" \
         else probe["task"] + "\n\n(Reply in under 150 words.)"

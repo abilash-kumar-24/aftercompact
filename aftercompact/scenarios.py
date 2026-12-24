@@ -1,4 +1,4 @@
-"""Load and validate scenario JSON files. See README "Adding a scenario" for the schema."""
+"""Load and validate scenario JSON files. See docs/details.md "Adding a scenario" for the schema."""
 import json
 from pathlib import Path
 
